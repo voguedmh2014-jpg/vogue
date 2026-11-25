@@ -1,8 +1,3 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import { AboutSection } from './components/AboutSection';
 import { CustomCursor } from './components/CustomCursor';
 import { FloatingMobileActions } from './components/FloatingMobileActions';

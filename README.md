@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Vogue DMH Unisex Salon
 
-# Run and deploy your AI Studio app
+Website for Vogue DMH Unisex Salon in Kadri, Mangaluru — hair, skin, nails, bridal and grooming.
 
-This contains everything you need to run your app locally.
+Built with React, Vite and Tailwind CSS.
 
-View your app in AI Studio: https://ai.studio/apps/ee38c6b8-f8f5-4ae1-93d4-3ef83aaddf34
+## Requirements
 
-## Run Locally
+Node.js 22 or later (see `.nvmrc`).
 
-**Prerequisites:**  Node.js
+## Getting started
 
+```sh
+npm install
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The dev server runs at http://localhost:3000.
+
+## Scripts
+
+- `npm run dev` — start the development server
+- `npm run build` — produce a production build in `dist/`
+- `npm test` — run the unit tests
+- `npm run lint` — type-check with TypeScript
