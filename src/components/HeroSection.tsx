@@ -248,22 +248,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           <span ref={dotRef} className="hero-vogue-dot shrink-0" />
         </div>
 
-        {/* Layer (c): Hair-aware transparent cutout portrait (z-index above lettering & ribbon) */}
-        <div
-          ref={portraitRef}
-          className="hero-portrait-box hero-portrait-mask pointer-events-none select-none"
-        >
-          <img
-            src="/assets/hero-portrait.png"
-            alt="Editorial portrait of a South Asian woman with chestnut waves and a gold hoop earring"
-            width={1448}
-            height={1086}
-            fetchPriority="high"
-            decoding="sync"
-            className="w-full h-full object-cover object-top block"
-          />
-        </div>
+      </div>
 
+      {/* Layer (c): Hair-aware transparent cutout portrait, anchored to the hero viewport */}
+      <div
+        ref={portraitRef}
+        className="hero-portrait-box hero-portrait-mask pointer-events-none select-none"
+      >
+        <img
+          src="/assets/hero-portrait.png"
+          alt="Editorial portrait of a South Asian woman with chestnut waves and a gold hoop earring"
+          width={1448}
+          height={1086}
+          fetchPriority="high"
+          decoding="sync"
+          className="w-full h-full object-cover object-top block"
+        />
       </div>
 
       {/* Layer (d): Bottom right SCROLL + bobbing burgundy arrow, anchored to the hero viewport */}
@@ -290,6 +290,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
       <style>{`
         @media (min-width: 820px) {
           .hero-masthead {
+            --model-scale: 0.91;
             min-height: 100svh;
             max-height: 100svh;
             height: 100svh;
@@ -314,13 +315,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
         .hero-vogue-row {
           position: absolute;
           left: calc(74 * var(--u));
-          top: calc(30 * var(--u));
-          width: calc(1276 * var(--u));
+          top: calc(22 * var(--u));
+          width: calc(1246 * var(--u));
           z-index: 2;
         }
         .hero-vogue-svg {
-          width: calc(1210 * var(--u));
-          height: calc(308 * var(--u));
+          width: calc(1180 * var(--u));
+          height: calc(300 * var(--u));
         }
         .hero-vogue-dot {
           width: calc(52 * var(--u));
@@ -338,6 +339,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           width: calc(636 * var(--u));
           height: calc(454 * var(--u));
           z-index: 3;
+        }
+        @media (min-width: 820px) {
+          .hero-portrait-box {
+            /* Same horizontal centre (740u); scale only changes the rendered size. */
+            bottom: 0;
+            left: calc(740 * var(--u) - 270 * var(--u) * var(--model-scale));
+            width: calc(540 * var(--u) * var(--model-scale));
+            height: auto;
+          }
+          .hero-portrait-box img {
+            object-fit: contain;
+            object-position: bottom;
+            height: auto;
+          }
         }
         .hero-scroll-anchor {
           position: absolute;
