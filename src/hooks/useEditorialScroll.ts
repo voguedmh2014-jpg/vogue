@@ -103,6 +103,7 @@ export function useIntersectionReveals(skipAnimation: boolean) {
     }
 
     const mapTargetToReveal = new Map<Element, HTMLElement[]>();
+    const registered = new Set<HTMLElement>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -122,15 +123,34 @@ export function useIntersectionReveals(skipAnimation: boolean) {
       { threshold: 0.05, rootMargin: '0px 0px -2% 0px' },
     );
 
-    targets.forEach((el) => {
+    const register = (el: HTMLElement) => {
+      if (registered.has(el)) return;
+      registered.add(el);
       const observeTarget =
         el.classList.contains('reveal-line') && el.parentElement ? el.parentElement : el;
       const existing = mapTargetToReveal.get(observeTarget) ?? [];
       existing.push(el);
       mapTargetToReveal.set(observeTarget, existing);
-    });
+      observer.observe(observeTarget);
+    };
 
-    mapTargetToReveal.forEach((_, observeTarget) => observer.observe(observeTarget));
-    return () => observer.disconnect();
+    targets.forEach(register);
+
+    // Lazily loaded sections add [data-reveal] nodes after this hook runs.
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!(node instanceof HTMLElement)) continue;
+          if (node.matches('[data-reveal]')) register(node);
+          node.querySelectorAll<HTMLElement>('[data-reveal]').forEach(register);
+        }
+      }
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [skipAnimation]);
 }

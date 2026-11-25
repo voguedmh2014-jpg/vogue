@@ -1,15 +1,33 @@
-import { AboutSection } from './components/AboutSection';
+import { lazy, Suspense } from 'react';
 import { CustomCursor } from './components/CustomCursor';
 import { FloatingMobileActions } from './components/FloatingMobileActions';
-import { FooterSection } from './components/FooterSection';
-import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { MobileHero } from './components/MobileHero';
-import { ReviewsSection } from './components/ReviewsSection';
-import { ServicesSection } from './components/ServicesSection';
-import { TaglineAndBand } from './components/TaglineAndBand';
 import { useEditorialFlags, useIntersectionReveals } from './hooks/useEditorialScroll';
+
+const TaglineAndBand = lazy(() =>
+  import('./components/TaglineAndBand').then((m) => ({ default: m.TaglineAndBand })),
+);
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection })),
+);
+const AboutSection = lazy(() =>
+  import('./components/AboutSection').then((m) => ({ default: m.AboutSection })),
+);
+const GallerySection = lazy(() =>
+  import('./components/GallerySection').then((m) => ({ default: m.GallerySection })),
+);
+const ReviewsSection = lazy(() =>
+  import('./components/ReviewsSection').then((m) => ({ default: m.ReviewsSection })),
+);
+const FooterSection = lazy(() =>
+  import('./components/FooterSection').then((m) => ({ default: m.FooterSection })),
+);
+
+const skeleton = (name: string) => (
+  <div className={`section-skeleton skeleton-${name}`} aria-hidden="true" />
+);
 
 export default function App() {
   const { reducedMotion } = useEditorialFlags();
@@ -39,23 +57,35 @@ export default function App() {
         </div>
 
         {/* 3. TAGLINE & 4. BURGUNDY BAND */}
-        <TaglineAndBand />
+        <Suspense fallback={skeleton('tagline')}>
+          <TaglineAndBand />
+        </Suspense>
 
         {/* 5. SERVICES */}
-        <ServicesSection reducedMotion={reducedMotion} />
+        <Suspense fallback={skeleton('services')}>
+          <ServicesSection reducedMotion={reducedMotion} />
+        </Suspense>
 
         {/* 6. ABOUT */}
-        <AboutSection reducedMotion={reducedMotion} />
+        <Suspense fallback={skeleton('about')}>
+          <AboutSection reducedMotion={reducedMotion} />
+        </Suspense>
 
         {/* 7. GALLERY */}
-        <GallerySection />
+        <Suspense fallback={skeleton('gallery')}>
+          <GallerySection />
+        </Suspense>
 
         {/* 8. REVIEWS */}
-        <ReviewsSection reducedMotion={reducedMotion} />
+        <Suspense fallback={skeleton('reviews')}>
+          <ReviewsSection reducedMotion={reducedMotion} />
+        </Suspense>
       </main>
 
       {/* 9. BOOK YOUR VISIT / FOOTER */}
-      <FooterSection />
+      <Suspense fallback={skeleton('footer')}>
+        <FooterSection />
+      </Suspense>
 
       {/* Mobile Floating Call & WhatsApp Buttons */}
       <FloatingMobileActions />

@@ -453,6 +453,49 @@ body {
   }
 }
 
+/* Reserved space for lazily loaded below-the-fold sections (no layout shift) */
+.section-skeleton {
+  width: 100%;
+}
+.skeleton-tagline {
+  min-height: calc(669 * var(--u));
+}
+.skeleton-services {
+  min-height: calc(844 * var(--u));
+}
+.skeleton-about {
+  min-height: calc(665 * var(--u));
+}
+.skeleton-gallery {
+  min-height: calc(499 * var(--u));
+}
+.skeleton-reviews {
+  min-height: calc(402 * var(--u));
+}
+.skeleton-footer {
+  min-height: calc(537 * var(--u));
+}
+@media (max-width: 819.98px) {
+  .skeleton-tagline {
+    min-height: calc(362 * var(--u));
+  }
+  .skeleton-services {
+    min-height: calc(1250 * var(--u));
+  }
+  .skeleton-about {
+    min-height: calc(823 * var(--u));
+  }
+  .skeleton-gallery {
+    min-height: calc(464 * var(--u));
+  }
+  .skeleton-reviews {
+    min-height: calc(292 * var(--u));
+  }
+  .skeleton-footer {
+    min-height: calc(990 * var(--u));
+  }
+}
+
 /* Custom desktop cursor */
 @media (hover: hover) and (pointer: fine) {
   body.has-custom-cursor,
