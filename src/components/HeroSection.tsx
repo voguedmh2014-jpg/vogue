@@ -174,7 +174,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           className="hero-ribbon pointer-events-none select-none"
         >
           <img
-            src="/assets/aistudio/image_d55e565b.png"
+            src="/assets/hero-ribbon.png"
             alt=""
             width={1947}
             height={808}
@@ -254,7 +254,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           className="hero-portrait-box hero-portrait-mask pointer-events-none select-none"
         >
           <img
-            src="/assets/aistudio/01-hero-portrait_b7059451.png"
+            src="/assets/hero-portrait.png"
             alt="Editorial portrait of a South Asian woman with chestnut waves and a gold hoop earring"
             width={1448}
             height={1086}

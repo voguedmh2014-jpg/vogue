@@ -102,7 +102,7 @@ export const Header: React.FC = () => {
             className="header-logo-link"
           >
             <img
-              src="/assets/aistudio/vogue_black_logo_e26f4b16.png"
+              src="/assets/vogue-black-logo.png"
               alt="VD Monogram"
               width={1535}
               height={1025}
@@ -186,7 +186,7 @@ export const Header: React.FC = () => {
         >
           <div className="flex items-center justify-between h-[44px]">
             <img
-              src="/assets/aistudio/vogue_black_logo_e26f4b16.png"
+              src="/assets/vogue-black-logo.png"
               alt="VD Monogram"
               width={1535}
               height={1025}

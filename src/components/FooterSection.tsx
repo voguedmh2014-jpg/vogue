@@ -142,7 +142,7 @@ export const FooterSection: React.FC = () => {
         style={{ zIndex: 0 }}
       >
         <img
-          src="/assets/aistudio/footer-ribbon.png"
+          src="/assets/footer-ribbon.png"
           alt=""
           width={2172}
           height={224}
