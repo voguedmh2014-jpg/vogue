@@ -1,0 +1,6 @@
+{
+  "name": "Vogue-DMH Unisex Salon",
+  "description": "Vogue-DMH Unisex Salon in Kadri, Mangaluru — precision hair, skin, nails, bridal and grooming for over 14 years.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
