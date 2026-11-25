@@ -1,0 +1,7 @@
+node_modules/
+dist/
+original-images/
+package-lock.json
+public/assets/
+public/img/
+public/fonts/
