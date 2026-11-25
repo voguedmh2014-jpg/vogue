@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { isRecordModeSearch } from '../utils/salonLogic';
 
 export interface ScrollFrameState {
   scrollY: number;
   viewportHeight: number;
   isMobile: boolean;
   reducedMotion: boolean;
-  recMode: boolean;
 }
 
 type ScrollSubscriber = (state: ScrollFrameState) => void;
@@ -16,7 +14,6 @@ let rafId: number | null = null;
 let listenersBound = false;
 
 function readScrollState(): ScrollFrameState {
-  const recMode = isRecordModeSearch(window.location.search);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.innerWidth < 820;
   return {
@@ -24,7 +21,6 @@ function readScrollState(): ScrollFrameState {
     viewportHeight: window.innerHeight || 900,
     isMobile,
     reducedMotion,
-    recMode,
   };
 }
 
@@ -69,22 +65,19 @@ export function subscribeScrollFrame(cb: ScrollSubscriber): () => void {
 export function useEditorialFlags() {
   const [flags, setFlags] = useState(() => {
     if (typeof window === 'undefined') {
-      return { recMode: false, reducedMotion: false, isMobile: false };
+      return { reducedMotion: false, isMobile: false };
     }
-    const recMode = isRecordModeSearch(window.location.search);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 820;
-    return { recMode, reducedMotion, isMobile };
+    return { reducedMotion, isMobile };
   });
 
   useEffect(() => {
     const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => {
-      const recMode = isRecordModeSearch(window.location.search);
       const reducedMotion = mqMotion.matches;
       const isMobile = window.innerWidth < 820;
-      document.documentElement.classList.toggle('is-rec-mode', recMode);
-      setFlags({ recMode, reducedMotion, isMobile });
+      setFlags({ reducedMotion, isMobile });
     };
     update();
     mqMotion.addEventListener('change', update);

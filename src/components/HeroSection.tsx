@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { subscribeScrollFrame } from '../hooks/useEditorialScroll';
 
 interface HeroSectionProps {
-  recMode: boolean;
   reducedMotion: boolean;
 }
 
@@ -15,7 +14,7 @@ const DEFAULT_SLICES: Array<[number, number]> = [
   [1050, 220],
 ];
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ recMode, reducedMotion }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
   const lettersRef = useRef<Array<SVGGElement | null>>([]);
   const measureTextRef = useRef<SVGTextElement | null>(null);
   const dotRef = useRef<HTMLSpanElement | null>(null);
@@ -55,7 +54,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ recMode, reducedMotion
 
   // One-time load choreography via Web Animations API
   useEffect(() => {
-    if (recMode || reducedMotion) return;
+    if (reducedMotion) return;
 
     const ease = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
 
@@ -132,11 +131,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ recMode, reducedMotion
         },
       );
     }
-  }, [recMode, reducedMotion]);
+  }, [reducedMotion]);
 
   // Shared scroll loop: portrait drifts 0.12x (<= 6% on mobile), ribbon parallax 0.05x desktop
   useEffect(() => {
-    if (recMode || reducedMotion) return;
+    if (reducedMotion) return;
     return subscribeScrollFrame(({ scrollY, isMobile }) => {
       if (portraitRef.current) {
         const factor = isMobile ? 0.06 : 0.12;
@@ -149,7 +148,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ recMode, reducedMotion
         ribbonRef.current.style.transform = `translate3d(0, ${rdy.toFixed(2)}px, 0)`;
       }
     });
-  }, [recMode, reducedMotion]);
+  }, [reducedMotion]);
 
   const textStyle: React.CSSProperties = {
     fill: '#111111',
@@ -212,7 +211,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ recMode, reducedMotion
               VOGUE
             </text>
 
-            {recMode || reducedMotion ? (
+            {reducedMotion ? (
               <text
                 x="0"
                 y="292"

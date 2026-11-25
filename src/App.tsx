@@ -15,8 +15,8 @@ import {
 } from './hooks/useEditorialScroll';
 
 export default function App() {
-  const { recMode, reducedMotion } = useEditorialFlags();
-  useIntersectionReveals(recMode || reducedMotion);
+  const { reducedMotion } = useEditorialFlags();
+  useIntersectionReveals(reducedMotion);
 
   return (
     <div className="min-h-screen relative">
@@ -29,42 +29,42 @@ export default function App() {
 
       {/* 1. HEADER (Desktop & Tablet >= 768px) */}
       <div className="desktop-header-wrap">
-        <Header recMode={recMode} />
+        <Header />
       </div>
 
       <main id="main-content">
         {/* 2. MOBILE HERO (<= 767px) */}
-        <MobileHero recMode={recMode} reducedMotion={reducedMotion} />
+        <MobileHero reducedMotion={reducedMotion} />
 
         {/* 2. DESKTOP HERO MASTHEAD (untouched) */}
         <div className="desktop-hero">
-          <HeroSection recMode={recMode} reducedMotion={reducedMotion} />
+          <HeroSection reducedMotion={reducedMotion} />
         </div>
 
         {/* 3. TAGLINE & 4. BURGUNDY BAND */}
         <TaglineAndBand />
 
         {/* 5. SERVICES */}
-        <ServicesSection recMode={recMode} reducedMotion={reducedMotion} />
+        <ServicesSection reducedMotion={reducedMotion} />
 
         {/* 6. ABOUT */}
-        <AboutSection recMode={recMode} reducedMotion={reducedMotion} />
+        <AboutSection reducedMotion={reducedMotion} />
 
         {/* 7. GALLERY */}
         <GallerySection />
 
         {/* 8. REVIEWS */}
-        <ReviewsSection recMode={recMode} reducedMotion={reducedMotion} />
+        <ReviewsSection reducedMotion={reducedMotion} />
       </main>
 
       {/* 9. BOOK YOUR VISIT / FOOTER */}
       <FooterSection />
 
       {/* Mobile Floating Call & WhatsApp Buttons */}
-      <FloatingMobileActions recMode={recMode} />
+      <FloatingMobileActions />
 
       {/* Desktop Custom Cursor */}
-      <CustomCursor recMode={recMode} reducedMotion={reducedMotion} />
+      <CustomCursor reducedMotion={reducedMotion} />
     </div>
   );
 }

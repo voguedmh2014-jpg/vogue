@@ -3,16 +3,15 @@ import { PHONE_PRIMARY, SERVICE_CATEGORIES } from '../data/salonData';
 import { subscribeScrollFrame } from '../hooks/useEditorialScroll';
 
 interface ServicesSectionProps {
-  recMode: boolean;
   reducedMotion: boolean;
 }
 
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ recMode, reducedMotion }) => {
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion }) => {
   const hairTextRef = useRef<HTMLHeadingElement | null>(null);
 
   // Subtle background-position-x drift (±3%) on desktop scroll
   useEffect(() => {
-    if (recMode || reducedMotion) return;
+    if (reducedMotion) return;
     return subscribeScrollFrame(({ isMobile, viewportHeight }) => {
       const el = hairTextRef.current;
       if (!el || isMobile) return;
@@ -24,7 +23,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ recMode, reduc
       const posX = 37 + progress * 6; // 37% .. 43% (±3% around 40%)
       el.style.backgroundPosition = `${posX.toFixed(2)}% 50%`;
     });
-  }, [recMode, reducedMotion]);
+  }, [reducedMotion]);
 
   let rowCounter = 0;
 

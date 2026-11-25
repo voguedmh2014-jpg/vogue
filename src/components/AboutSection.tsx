@@ -8,13 +8,12 @@ import {
 } from '../utils/salonLogic';
 
 interface AboutSectionProps {
-  recMode: boolean;
   reducedMotion: boolean;
 }
 
 const FINAL_STAT_STRINGS = ABOUT_STATS.map((s) => formatStatValue(s.target, s.decimals));
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ recMode, reducedMotion }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => {
   const copyBlockRef = useRef<HTMLDivElement | null>(null);
   const statsRef = useRef<HTMLDivElement | null>(null);
   const photoWrapRef = useRef<HTMLDivElement | null>(null);
@@ -25,7 +24,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ recMode, reducedMoti
   // Render exact final values in the initial HTML so stats never render empty or stuck at 0
   const [statDisplay, setStatDisplay] = useState<string[]>(() => FINAL_STAT_STRINGS);
   const [photoRevealed, setPhotoRevealed] = useState<boolean>(
-    () => recMode || reducedMotion,
+    () => reducedMotion,
   );
   const statsTriggeredRef = useRef(false);
 
@@ -42,28 +41,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ recMode, reducedMoti
     return { mapped, totalWords: runningIdx };
   }, []);
 
-  // Scroll-driven word fill (or timed fill in ?rec=1 mode)
+  // Scroll-driven word fill
   useEffect(() => {
     if (reducedMotion) {
       setWordProgress(1);
       return;
-    }
-
-    if (recMode) {
-      let start: number | null = null;
-      let raf = 0;
-      const tick = (now: number) => {
-        if (start === null) start = now;
-        const elapsed = (now - start) / 1000;
-        if (elapsed >= 1.0) {
-          const p = Math.min(1, (elapsed - 1.0) / 2.5);
-          setWordProgress(p);
-          if (p >= 1) return;
-        }
-        raf = window.requestAnimationFrame(tick);
-      };
-      raf = window.requestAnimationFrame(tick);
-      return () => window.cancelAnimationFrame(raf);
     }
 
     return subscribeScrollFrame(({ viewportHeight }) => {
@@ -73,11 +55,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ recMode, reducedMoti
       const progress = computeWordFillProgress(rect.top, rect.height, viewportHeight);
       setWordProgress(progress);
     });
-  }, [recMode, reducedMotion]);
+  }, [reducedMotion]);
 
   // Photo reveal observer on unclipped outer wrapper
   useEffect(() => {
-    if (recMode || reducedMotion || typeof IntersectionObserver === 'undefined') {
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
       setPhotoRevealed(true);
       return;
     }
@@ -100,15 +82,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ recMode, reducedMoti
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [recMode, reducedMotion]);
+  }, [reducedMotion]);
 
   // Stat counters: final values in HTML; animate 0 -> target only after threshold 0.3 fires
   useEffect(() => {
-    if (
-      reducedMotion ||
-      recMode ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
       setStatDisplay(FINAL_STAT_STRINGS);
       return;
     }
@@ -154,7 +132,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ recMode, reducedMoti
       observer.disconnect();
       if (raf) window.cancelAnimationFrame(raf);
     };
-  }, [recMode, reducedMotion]);
+  }, [reducedMotion]);
 
   return (
     <section id="about" aria-label="About Vogue-DMH" className="section-anchor relative">
@@ -195,7 +173,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ recMode, reducedMoti
                           <span
                             style={{
                               color: `rgba(17, 17, 17, ${alpha.toFixed(3)})`,
-                              transition: recMode ? 'none' : 'color 80ms linear',
+                              transition: 'color 80ms linear',
                             }}
                           >
                             {word}
@@ -364,13 +342,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ recMode, reducedMoti
         }
         .about__photo-clip.is-visible .about__photo-img {
           transform: scale(1);
-        }
-
-        html.is-rec-mode .about__photo-clip,
-        html.is-rec-mode .about__photo-img {
-          transition: none !important;
-          clip-path: inset(0 0 0 0) !important;
-          transform: none !important;
         }
 
         @media (prefers-reduced-motion: reduce) {

@@ -1,21 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 interface CustomCursorProps {
-  recMode: boolean;
   reducedMotion: boolean;
 }
 
-export const CustomCursor: React.FC<CustomCursorProps> = ({
-  recMode,
-  reducedMotion,
-}) => {
+export const CustomCursor: React.FC<CustomCursorProps> = ({ reducedMotion }) => {
   const dotRef = useRef<HTMLDivElement | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (recMode || reducedMotion) {
+    if (reducedMotion) {
       document.body.classList.remove('has-custom-cursor');
       setEnabled(false);
       return;
@@ -35,7 +31,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       mqPointer.removeEventListener('change', sync);
       window.removeEventListener('resize', sync);
     };
-  }, [recMode, reducedMotion]);
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (!enabled) return;

@@ -216,11 +216,6 @@ export const GallerySection: React.FC = () => {
           opacity: 1;
           transform: translateY(0) scale(1);
         }
-        html.is-rec-mode .gallery-tile-pop {
-          transition: none !important;
-          opacity: 1 !important;
-          transform: none !important;
-        }
         @media (prefers-reduced-motion: reduce) {
           .gallery-tile-pop {
             opacity: 1 !important;

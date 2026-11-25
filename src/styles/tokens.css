@@ -428,7 +428,7 @@ body {
 }
 
 /* ==========================================================================
-   REVEALS, ?rec=1 & REDUCED MOTION
+   REVEALS & REDUCED MOTION
    ========================================================================== */
 .reveal-mask {
   overflow: hidden;
@@ -482,27 +482,6 @@ body {
 
 .reveal-rule.is-visible {
   transform: scaleX(1);
-}
-
-/* Record mode (?rec=1): static header, all reveals in final state at t=0 */
-html.is-rec-mode .reveal-line,
-html.is-rec-mode .reveal-fade-up,
-html.is-rec-mode .reveal-clip-wrap,
-html.is-rec-mode .reveal-clip-inner,
-html.is-rec-mode .reveal-rule {
-  transition: none !important;
-  opacity: 1 !important;
-  transform: none !important;
-  clip-path: inset(0 0 0 0) !important;
-}
-
-html.is-rec-mode .site-header {
-  position: relative;
-}
-
-html.is-rec-mode .scroll-arrow-bob,
-html.is-rec-mode .lily-sway {
-  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

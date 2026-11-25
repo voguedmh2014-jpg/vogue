@@ -76,8 +76,3 @@ export function resolveActiveSection(
   }
   return active;
 }
-
-export function isRecordModeSearch(search: string): boolean {
-  const params = new URLSearchParams(search);
-  return params.get('rec') === '1';
-}

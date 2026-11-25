@@ -4,11 +4,7 @@ import { resolveActiveSection } from '../utils/salonLogic';
 import { subscribeScrollFrame } from '../hooks/useEditorialScroll';
 import { BranchCallButton } from './BranchCallButton';
 
-interface HeaderProps {
-  recMode: boolean;
-}
-
-export const Header: React.FC<HeaderProps> = ({ recMode }) => {
+export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeNav, setActiveNav] = useState<string>('');
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
@@ -97,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({ recMode }) => {
 
   return (
     <>
-      <header className={`site-header ${scrolled && !recMode ? 'is-scrolled' : ''}`}>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="artboard-wrap header-inner">
           {/* Left: VD Monogram */}
           <a

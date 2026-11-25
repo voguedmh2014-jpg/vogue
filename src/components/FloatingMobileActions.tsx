@@ -3,21 +3,10 @@ import { Phone } from 'lucide-react';
 import { PHONE_PRIMARY } from '../data/salonData';
 import { subscribeScrollFrame } from '../hooks/useEditorialScroll';
 
-interface FloatingMobileActionsProps {
-  recMode: boolean;
-}
-
-export const FloatingMobileActions: React.FC<FloatingMobileActionsProps> = ({
-  recMode,
-}) => {
+export const FloatingMobileActions: React.FC = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (recMode) {
-      setVisible(false);
-      return;
-    }
-
     return subscribeScrollFrame(({ scrollY, viewportHeight, isMobile }) => {
       if (!isMobile) {
         setVisible(false);
@@ -32,9 +21,7 @@ export const FloatingMobileActions: React.FC<FloatingMobileActionsProps> = ({
       const beforeFooter = contactTop > viewportHeight * 0.9;
       setVisible(pastHero && beforeFooter);
     });
-  }, [recMode]);
-
-  if (recMode) return null;
+  }, []);
 
   return (
     <div

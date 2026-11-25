@@ -3,13 +3,12 @@ import { NAV_LINKS } from '../data/salonData';
 import { BranchCallButton } from './BranchCallButton';
 
 interface MobileHeroProps {
-  recMode: boolean;
   reducedMotion: boolean;
 }
 
 const SERVICES = ['HAIR', 'SKIN', 'NAILS', 'MAKEUP'] as const;
 
-export const MobileHero: React.FC<MobileHeroProps> = ({ recMode, reducedMotion }) => {
+export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const lineRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const dotRef = useRef<HTMLSpanElement | null>(null);
@@ -20,7 +19,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ recMode, reducedMotion }
   const drawerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (recMode || reducedMotion) return;
+    if (reducedMotion) return;
     if (typeof window !== 'undefined' && window.innerWidth > 767) return;
 
     const ease = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
@@ -98,7 +97,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ recMode, reducedMotion }
     return () => {
       animations.forEach((anim) => anim.cancel());
     };
-  }, [recMode, reducedMotion]);
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (!menuOpen) return;

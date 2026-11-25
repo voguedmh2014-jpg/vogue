@@ -10,7 +10,6 @@ import {
   computeWordAlpha,
   computeWordFillProgress,
   formatStatValue,
-  isRecordModeSearch,
   nextIndex,
   prevIndex,
   resolveActiveSection,
@@ -61,7 +60,7 @@ test('computeWordFillProgress & computeWordAlpha transition cleanly from 0 to 1'
   assert.equal(computeWordAlpha(19, 20, 1), 1);
 });
 
-test('resolveActiveSection picks latest passed anchor and supports ?rec=1 detection', () => {
+test('resolveActiveSection picks latest passed anchor', () => {
   const anchors = [
     { id: 'services', top: 1416 },
     { id: 'about', top: 2280 },
@@ -72,8 +71,4 @@ test('resolveActiveSection picks latest passed anchor and supports ?rec=1 detect
   assert.equal(resolveActiveSection(anchors, 1300), 'services');
   assert.equal(resolveActiveSection(anchors, 2200), 'about');
   assert.equal(resolveActiveSection(anchors, 3950), 'contact');
-
-  assert.equal(isRecordModeSearch('?rec=1'), true);
-  assert.equal(isRecordModeSearch('?rec=0'), false);
-  assert.equal(isRecordModeSearch(''), false);
 });

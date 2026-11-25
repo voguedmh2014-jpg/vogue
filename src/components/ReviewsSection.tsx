@@ -3,14 +3,10 @@ import { REVIEWS } from '../data/salonData';
 import { nextIndex, prevIndex } from '../utils/salonLogic';
 
 interface ReviewsSectionProps {
-  recMode: boolean;
   reducedMotion: boolean;
 }
 
-export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
-  recMode,
-  reducedMotion,
-}) => {
+export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reducedMotion }) => {
   const [index, setIndex] = useState(0);
   const [fading, setFading] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -20,7 +16,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
   const goTo = useCallback(
     (targetIdx: number) => {
       if (targetIdx === index) return;
-      if (reducedMotion || recMode) {
+      if (reducedMotion) {
         setIndex(targetIdx);
         return;
       }
@@ -33,7 +29,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
         setFading(false);
       }, 280);
     },
-    [index, recMode, reducedMotion],
+    [index, reducedMotion],
   );
 
   const goNext = useCallback(() => {
@@ -44,12 +40,12 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
     goTo(prevIndex(index, REVIEWS.length));
   }, [goTo, index]);
 
-  // 6s auto-advance, paused on hover/touch/focus or ?rec=1 / reduced-motion
+  // 6s auto-advance, paused on hover/touch/focus or reduced-motion
   useEffect(() => {
-    if (paused || recMode || reducedMotion) return;
+    if (paused || reducedMotion) return;
     const id = window.setInterval(goNext, 6000);
     return () => window.clearInterval(id);
-  }, [goNext, paused, recMode, reducedMotion]);
+  }, [goNext, paused, reducedMotion]);
 
   const current = REVIEWS[index];
 
