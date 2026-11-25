@@ -42,9 +42,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({ reducedMotion }) => 
       }
       setVisible(true);
       const target = e.target as HTMLElement | null;
-      const isInteractive = Boolean(
-        target?.closest('a, button, .gallery-tile, [role="tab"]'),
-      );
+      const isInteractive = Boolean(target?.closest('a, button, .gallery-tile, [role="tab"]'));
       setExpanded(isInteractive);
     };
 

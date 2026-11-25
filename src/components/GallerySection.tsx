@@ -22,18 +22,13 @@ export const GallerySection: React.FC = () => {
         lastTriggerRef.current?.focus();
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setLightboxIdx((curr) =>
-          curr === null ? 0 : nextIndex(curr, GALLERY_ITEMS.length),
-        );
+        setLightboxIdx((curr) => (curr === null ? 0 : nextIndex(curr, GALLERY_ITEMS.length)));
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setLightboxIdx((curr) =>
-          curr === null ? 0 : prevIndex(curr, GALLERY_ITEMS.length),
-        );
+        setLightboxIdx((curr) => (curr === null ? 0 : prevIndex(curr, GALLERY_ITEMS.length)));
       } else if (e.key === 'Tab' && lightboxRef.current) {
-        const focusables = lightboxRef.current.querySelectorAll<HTMLElement>(
-          'button:not([disabled])',
-        );
+        const focusables =
+          lightboxRef.current.querySelectorAll<HTMLElement>('button:not([disabled])');
         if (focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
@@ -54,8 +49,7 @@ export const GallerySection: React.FC = () => {
     };
   }, [lightboxIdx]);
 
-  const activeLightboxItem =
-    lightboxIdx !== null ? GALLERY_ITEMS[lightboxIdx] ?? null : null;
+  const activeLightboxItem = lightboxIdx !== null ? (GALLERY_ITEMS[lightboxIdx] ?? null) : null;
 
   return (
     <section id="gallery" aria-label="Gallery" className="section-anchor relative">
@@ -163,10 +157,7 @@ export const GallerySection: React.FC = () => {
                 height={activeLightboxItem.height}
                 className="w-full max-h-[72vh] object-contain block"
               />
-              <p
-                className="micro-label mt-5 mb-0 text-center"
-                style={{ color: 'var(--ink)' }}
-              >
+              <p className="micro-label mt-5 mb-0 text-center" style={{ color: 'var(--ink)' }}>
                 {activeLightboxItem.caption}
               </p>
             </div>

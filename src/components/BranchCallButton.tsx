@@ -29,10 +29,7 @@ export const BranchCallButton: React.FC<BranchCallButtonProps> = ({
     if (!open) return;
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setOpen(false);
       }
     };
@@ -71,20 +68,8 @@ export const BranchCallButton: React.FC<BranchCallButtonProps> = ({
       >
         <span>{label}</span>
         {showArrow && (
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 22 14"
-            className="branch-call-arrow"
-            fill="none"
-          >
-            <line
-              x1="0"
-              y1="7"
-              x2="20"
-              y2="7"
-              stroke="currentColor"
-              strokeWidth="1.35"
-            />
+          <svg aria-hidden="true" viewBox="0 0 22 14" className="branch-call-arrow" fill="none">
+            <line x1="0" y1="7" x2="20" y2="7" stroke="currentColor" strokeWidth="1.35" />
             <path
               d="M14 1.5L20 7L14 12.5"
               stroke="currentColor"

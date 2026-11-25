@@ -63,10 +63,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
     if (ribbonRef.current) {
       animations.push(
         ribbonRef.current.animate(
-          [
-            { transform: 'translate3d(-36px, 0, 0)' },
-            { transform: 'translate3d(0, 0, 0)' },
-          ],
+          [{ transform: 'translate3d(-36px, 0, 0)' }, { transform: 'translate3d(0, 0, 0)' }],
           {
             duration: 1300,
             delay: 120,
@@ -183,8 +180,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
                 className="m-hero__line-inner"
               >
                 <span className="m-hero__t-wrap">
-                  <span ref={dotRef} aria-hidden="true" className="m-hero__t-dot" />
-                  T
+                  <span ref={dotRef} aria-hidden="true" className="m-hero__t-dot" />T
                 </span>
                 he art of
               </span>

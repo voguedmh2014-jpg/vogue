@@ -19,17 +19,9 @@ export const TaglineAndBand: React.FC = () => {
             </span>
           </h2>
 
-          <div
-            data-reveal=""
-            className="tagline__rule reveal-rule"
-            aria-hidden="true"
-          />
+          <div data-reveal="" className="tagline__rule reveal-rule" aria-hidden="true" />
 
-          <p
-            data-reveal=""
-            data-reveal-delay="310"
-            className="tagline__lead reveal-fade-up"
-          >
+          <p data-reveal="" data-reveal-delay="310" className="tagline__lead reveal-fade-up">
             Precision in hair, skin and grooming for a timeless look.
           </p>
         </div>
@@ -50,7 +42,11 @@ export const TaglineAndBand: React.FC = () => {
           >
             14 years. One standard.
           </p>
-          <div data-reveal="" className="band-line band-line-right reveal-rule" aria-hidden="true" />
+          <div
+            data-reveal=""
+            className="band-line band-line-right reveal-rule"
+            aria-hidden="true"
+          />
         </div>
       </section>
 
@@ -163,5 +159,3 @@ export const TaglineAndBand: React.FC = () => {
     </>
   );
 };
-
-

@@ -71,13 +71,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     title: 'Skin',
-    items: [
-      'Facial',
-      'Aroma Facial',
-      'Clean-up',
-      'Eyebrow Shaping',
-      'Bridal Makeup',
-    ],
+    items: ['Facial', 'Aroma Facial', 'Clean-up', 'Eyebrow Shaping', 'Bridal Makeup'],
   },
   {
     title: 'Hands and Feet',

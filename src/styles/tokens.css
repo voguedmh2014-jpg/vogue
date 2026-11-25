@@ -5,8 +5,8 @@
    ========================================================================== */
 
 @font-face {
-  font-family: "Fraunces Fallback";
-  src: local("Georgia"), local("Times New Roman");
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia'), local('Times New Roman');
   size-adjust: 98%;
   ascent-override: 96%;
   descent-override: 24%;
@@ -14,8 +14,8 @@
 }
 
 @font-face {
-  font-family: "Bodoni Fallback";
-  src: local("Times New Roman"), local("Georgia");
+  font-family: 'Bodoni Fallback';
+  src: local('Times New Roman'), local('Georgia');
   size-adjust: 94%;
   ascent-override: 96%;
   descent-override: 24%;
@@ -23,8 +23,8 @@
 }
 
 @font-face {
-  font-family: "DM Sans Fallback";
-  src: local("Helvetica Neue"), local("Arial"), local("Segoe UI");
+  font-family: 'DM Sans Fallback';
+  src: local('Helvetica Neue'), local('Arial'), local('Segoe UI');
   size-adjust: 100%;
   ascent-override: 96%;
   descent-override: 24%;
@@ -32,18 +32,18 @@
 }
 
 :root {
-  --paper: #FDF6F0;
+  --paper: #fdf6f0;
   --ink: #111111;
-  --burgundy: #5D0616;
-  --burgundy-deep: #3B030D;
+  --burgundy: #5d0616;
+  --burgundy-deep: #3b030d;
   --rule: rgba(93, 6, 22, 0.28);
-  --muted: #6B5D57;
-  --cream-on-burgundy: #FDF6F0;
-  --hair: url("/assets/hair-texture.avif");
+  --muted: #6b5d57;
+  --cream-on-burgundy: #fdf6f0;
+  --hair: url('/assets/hair-texture.avif');
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --display: "Fraunces", "Fraunces Fallback", Georgia, serif;
-  --vogue-display: "Bodoni Moda", "Bodoni Fallback", "Didot", Georgia, serif;
-  --sans: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+  --display: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
+  --vogue-display: 'Bodoni Moda', 'Bodoni Fallback', 'Didot', Georgia, serif;
+  --sans: 'DM Sans', 'DM Sans Fallback', system-ui, -apple-system, sans-serif;
 
   /* Artboard unit */
   --u: min(calc(100vw / 1440), 1.333px);
@@ -133,14 +133,16 @@ body {
 .font-display {
   font-family: var(--display);
   font-optical-sizing: auto;
-  font-feature-settings: "kern" 1;
+  font-feature-settings: 'kern' 1;
 }
 
 .font-vogue {
   font-family: var(--vogue-display);
   font-optical-sizing: auto;
-  font-variation-settings: "opsz" 96;
-  font-feature-settings: "kern" 1, "liga" 0;
+  font-variation-settings: 'opsz' 96;
+  font-feature-settings:
+    'kern' 1,
+    'liga' 0;
   paint-order: stroke fill;
   -webkit-text-stroke: 0.35px currentColor;
 }
@@ -185,7 +187,7 @@ body {
 .hair-text {
   font-family: var(--display);
   font-optical-sizing: auto;
-  font-variation-settings: "opsz" 144;
+  font-variation-settings: 'opsz' 144;
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 0.92;
@@ -212,7 +214,9 @@ body {
   height: var(--header-h);
   width: 100%;
   background-color: transparent;
-  transition: background-color 300ms var(--ease), backdrop-filter 300ms var(--ease);
+  transition:
+    background-color 300ms var(--ease),
+    backdrop-filter 300ms var(--ease);
 }
 
 .site-header.is-scrolled {
@@ -257,7 +261,9 @@ body {
   border-radius: 0;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 250ms var(--ease), transform 250ms var(--ease);
+  transition:
+    background-color 250ms var(--ease),
+    transform 250ms var(--ease);
 }
 
 .header-desktop-cta:hover {
@@ -311,7 +317,9 @@ body {
   height: calc(2 * var(--u));
   background-color: var(--burgundy);
   transform-origin: left center;
-  transition: transform 350ms var(--ease), opacity 250ms var(--ease);
+  transition:
+    transform 350ms var(--ease),
+    opacity 250ms var(--ease);
   pointer-events: none;
 }
 
@@ -326,13 +334,7 @@ body {
     #000 94%,
     transparent 100%
   );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 6%,
-    #000 94%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 @keyframes scroll-bob {
@@ -404,7 +406,9 @@ body {
 .reveal-fade-up {
   opacity: 0;
   transform: translateY(calc(14 * var(--u)));
-  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
 }
 
 .reveal-fade-up.is-visible {

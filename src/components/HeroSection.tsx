@@ -33,8 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
         const next: Array<[number, number]> = [];
         for (let i = 0; i < VOGUE_LETTERS.length; i += 1) {
           const box = textEl.getExtentOfChar(i);
-          const nextBox =
-            i < VOGUE_LETTERS.length - 1 ? textEl.getExtentOfChar(i + 1) : null;
+          const nextBox = i < VOGUE_LETTERS.length - 1 ? textEl.getExtentOfChar(i + 1) : null;
           const prevBox = i > 0 ? textEl.getExtentOfChar(i - 1) : null;
           const left = prevBox ? (prevBox.x + prevBox.width + box.x) / 2 : -12;
           const right = nextBox ? (box.x + box.width + nextBox.x) / 2 : 1272;
@@ -60,37 +59,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
 
     lettersRef.current.forEach((el, idx) => {
       if (!el) return;
-      el.animate(
-        [{ transform: 'translateY(330px)' }, { transform: 'translateY(0px)' }],
-        {
-          duration: 900,
-          delay: idx * 90,
-          easing: ease,
-          fill: 'both',
-        },
-      );
+      el.animate([{ transform: 'translateY(330px)' }, { transform: 'translateY(0px)' }], {
+        duration: 900,
+        delay: idx * 90,
+        easing: ease,
+        fill: 'both',
+      });
     });
 
     if (dotRef.current) {
-      dotRef.current.animate(
-        [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
-        {
-          duration: 500,
-          delay: 480,
-          easing: 'cubic-bezier(0.3, 1.5, 0.5, 1)',
-          fill: 'both',
-        },
-      );
+      dotRef.current.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], {
+        duration: 500,
+        delay: 480,
+        easing: 'cubic-bezier(0.3, 1.5, 0.5, 1)',
+        fill: 'both',
+      });
     }
 
     if (ribbonRef.current) {
       const rEl = ribbonRef.current;
       rEl.style.opacity = '1';
       const rAnim = rEl.animate(
-        [
-          { transform: 'translate3d(-12%, 0, 0)' },
-          { transform: 'translate3d(0, 0, 0)' },
-        ],
+        [{ transform: 'translate3d(-12%, 0, 0)' }, { transform: 'translate3d(0, 0, 0)' }],
         { duration: 1200, easing: ease, fill: 'both' },
       );
       rAnim.onfinish = () => {
@@ -104,10 +94,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
       pEl.style.willChange = 'transform';
       pEl.style.opacity = '1';
       const anim = pEl.animate(
-        [
-          { transform: 'translate3d(0, 100%, 0)' },
-          { transform: 'translate3d(0, 0px, 0)' },
-        ],
+        [{ transform: 'translate3d(0, 100%, 0)' }, { transform: 'translate3d(0, 0px, 0)' }],
         { duration: 1150, delay: 140, easing: ease, fill: 'both' },
       );
       anim.onfinish = () => {
@@ -247,7 +234,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           </svg>
           <span ref={dotRef} className="hero-vogue-dot shrink-0" />
         </div>
-
       </div>
 
       {/* Layer (c): Hair-aware transparent cutout portrait, anchored to the hero viewport */}

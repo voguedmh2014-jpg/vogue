@@ -124,9 +124,7 @@ export function useIntersectionReveals(skipAnimation: boolean) {
 
     targets.forEach((el) => {
       const observeTarget =
-        el.classList.contains('reveal-line') && el.parentElement
-          ? el.parentElement
-          : el;
+        el.classList.contains('reveal-line') && el.parentElement ? el.parentElement : el;
       const existing = mapTargetToReveal.get(observeTarget) ?? [];
       existing.push(el);
       mapTargetToReveal.set(observeTarget, existing);

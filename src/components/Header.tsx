@@ -96,11 +96,7 @@ export const Header: React.FC = () => {
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="artboard-wrap header-inner">
           {/* Left: VD Monogram */}
-          <a
-            href="#top"
-            aria-label="Vogue-DMH Unisex Salon home"
-            className="header-logo-link"
-          >
+          <a href="#top" aria-label="Vogue-DMH Unisex Salon home" className="header-logo-link">
             <img
               src="/assets/vogue-black-logo.avif"
               alt="VD Monogram"
@@ -208,7 +204,11 @@ export const Header: React.FC = () => {
             </button>
           </div>
 
-          <nav aria-label="Mobile sections" className="flex flex-col" style={{ gap: 'calc(24 * var(--u))' }}>
+          <nav
+            aria-label="Mobile sections"
+            className="flex flex-col"
+            style={{ gap: 'calc(24 * var(--u))' }}
+          >
             {NAV_LINKS.map((item) => (
               <a
                 key={item.id}

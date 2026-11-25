@@ -30,9 +30,7 @@ for (const { file, quality, chromaSubsampling } of images) {
   const output = input.replace(/\.(png|jpe?g)$/i, '.avif');
   const originalSize = (await fs.stat(input)).size;
 
-  await sharp(input)
-    .avif({ quality, effort: 6, chromaSubsampling })
-    .toFile(output);
+  await sharp(input).avif({ quality, effort: 6, chromaSubsampling }).toFile(output);
 
   const avifSize = (await fs.stat(output)).size;
   rows.push({

@@ -1,11 +1,6 @@
 import React from 'react';
 import { BRANCHES, HOURS_LINES, INSTAGRAM } from '../config/site';
-import {
-  INSTAGRAM_URL,
-  LOCATIONS,
-  PHONE_PRIMARY,
-  PHONE_SECONDARY,
-} from '../data/salonData';
+import { INSTAGRAM_URL, LOCATIONS, PHONE_PRIMARY, PHONE_SECONDARY } from '../data/salonData';
 import { BranchCallButton } from './BranchCallButton';
 
 export const FooterSection: React.FC = () => {
@@ -92,11 +87,7 @@ export const FooterSection: React.FC = () => {
             </div>
             {/* Mobile outlined burgundy CALL NOW button */}
             <div className="footer-mobile-call-slot">
-              <BranchCallButton
-                label="CALL NOW"
-                variant="footer-outline"
-                direction="down"
-              />
+              <BranchCallButton label="CALL NOW" variant="footer-outline" direction="down" />
             </div>
           </div>
 

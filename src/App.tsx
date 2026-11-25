@@ -9,10 +9,7 @@ import { MobileHero } from './components/MobileHero';
 import { ReviewsSection } from './components/ReviewsSection';
 import { ServicesSection } from './components/ServicesSection';
 import { TaglineAndBand } from './components/TaglineAndBand';
-import {
-  useEditorialFlags,
-  useIntersectionReveals,
-} from './hooks/useEditorialScroll';
+import { useEditorialFlags, useIntersectionReveals } from './hooks/useEditorialScroll';
 
 export default function App() {
   const { reducedMotion } = useEditorialFlags();

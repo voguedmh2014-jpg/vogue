@@ -73,29 +73,18 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reducedMotion })
       }}
     >
       <div className="artboard-wrap reviews-wrap">
-        <p
-          className="micro-label text-center"
-          style={{ margin: 0, color: 'var(--ink)' }}
-        >
+        <p className="micro-label text-center" style={{ margin: 0, color: 'var(--ink)' }}>
           GOOGLE REVIEWS · 4.5 RATING
         </p>
 
-        <div
-          className="reviews-stage relative flex items-center justify-center"
-          aria-live="off"
-        >
+        <div className="reviews-stage relative flex items-center justify-center" aria-live="off">
           <button
             type="button"
             onClick={goPrev}
             aria-label="Previous review"
             className="review-arrow review-arrow-prev bg-transparent border-0 cursor-pointer flex items-center justify-center"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 20 38"
-              className="review-arrow-svg"
-              fill="none"
-            >
+            <svg aria-hidden="true" viewBox="0 0 20 38" className="review-arrow-svg" fill="none">
               <path
                 d="M16 3 L4 19 L16 35"
                 stroke="var(--burgundy)"
@@ -122,12 +111,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reducedMotion })
             aria-label="Next review"
             className="review-arrow review-arrow-next bg-transparent border-0 cursor-pointer flex items-center justify-center"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 20 38"
-              className="review-arrow-svg"
-              fill="none"
-            >
+            <svg aria-hidden="true" viewBox="0 0 20 38" className="review-arrow-svg" fill="none">
               <path
                 d="M4 3 L16 19 L4 35"
                 stroke="var(--burgundy)"

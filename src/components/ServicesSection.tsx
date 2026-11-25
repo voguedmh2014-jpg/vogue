@@ -97,10 +97,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
 
         {/* Bottom row: CALL TO BOOK */}
         <div className="services-footer-row flex items-center justify-end">
-          <a
-            href={PHONE_PRIMARY.href}
-            className="micro-label services-call-link whitespace-nowrap"
-          >
+          <a href={PHONE_PRIMARY.href} className="micro-label services-call-link whitespace-nowrap">
             CALL TO BOOK
           </a>
         </div>

@@ -1,11 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ABOUT_PARAGRAPHS, ABOUT_STATS } from '../data/salonData';
 import { subscribeScrollFrame } from '../hooks/useEditorialScroll';
-import {
-  computeWordAlpha,
-  computeWordFillProgress,
-  formatStatValue,
-} from '../utils/salonLogic';
+import { computeWordAlpha, computeWordFillProgress, formatStatValue } from '../utils/salonLogic';
 
 interface AboutSectionProps {
   reducedMotion: boolean;
@@ -18,14 +14,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
   const statsRef = useRef<HTMLDivElement | null>(null);
   const photoWrapRef = useRef<HTMLDivElement | null>(null);
 
-  const [wordProgress, setWordProgress] = useState<number>(() =>
-    reducedMotion ? 1 : 0,
-  );
+  const [wordProgress, setWordProgress] = useState<number>(() => (reducedMotion ? 1 : 0));
   // Render exact final values in the initial HTML so stats never render empty or stuck at 0
   const [statDisplay, setStatDisplay] = useState<string[]>(() => FINAL_STAT_STRINGS);
-  const [photoRevealed, setPhotoRevealed] = useState<boolean>(
-    () => reducedMotion,
-  );
+  const [photoRevealed, setPhotoRevealed] = useState<boolean>(() => reducedMotion);
   const statsTriggeredRef = useRef(false);
 
   // Tokenize paragraphs into individual words for smooth scroll-driven ink fill
@@ -111,9 +103,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
           const step = (now: number) => {
             const t = Math.min(1, (now - startTime) / durationMs);
             const eased = 1 - Math.pow(1 - t, 3);
-            setStatDisplay(
-              ABOUT_STATS.map((s) => formatStatValue(s.target * eased, s.decimals)),
-            );
+            setStatDisplay(ABOUT_STATS.map((s) => formatStatValue(s.target * eased, s.decimals)));
             if (t < 1) {
               raf = window.requestAnimationFrame(step);
             } else {
@@ -163,11 +153,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
                     }}
                   >
                     {words.map(({ word, idx }, wIdx) => {
-                      const alpha = computeWordAlpha(
-                        idx,
-                        paragraphsWords.totalWords,
-                        wordProgress,
-                      );
+                      const alpha = computeWordAlpha(idx, paragraphsWords.totalWords, wordProgress);
                       return (
                         <React.Fragment key={idx}>
                           <span
@@ -200,9 +186,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
 
           {/* RIGHT COLUMN: Editorial stylist portrait */}
           <div ref={photoWrapRef} className="about__photo-wrap">
-            <div
-              className={`about__photo-clip${photoRevealed ? ' is-visible' : ''}`}
-            >
+            <div className={`about__photo-clip${photoRevealed ? ' is-visible' : ''}`}>
               <img
                 src="/assets/about-portrait.avif"
                 alt="Smiling male stylist standing behind a smiling woman with glossy wavy brown hair in a salon chair"
