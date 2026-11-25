@@ -36,7 +36,6 @@
   --ink: #111111;
   --burgundy: #5D0616;
   --burgundy-deep: #3B030D;
-  --burgundy-hi: #8C0B24;
   --rule: rgba(93, 6, 22, 0.28);
   --muted: #6B5D57;
   --cream-on-burgundy: #FDF6F0;
@@ -316,26 +315,6 @@ body {
   pointer-events: none;
 }
 
-.btn-burgundy {
-  background-color: var(--burgundy);
-  color: var(--cream-on-burgundy);
-  border-radius: 0;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 250ms var(--ease), transform 250ms var(--ease);
-}
-
-.btn-burgundy:hover {
-  background-color: var(--burgundy-deep);
-  transform: translateY(-1px);
-}
-
-.btn-burgundy:active {
-  transform: translateY(0);
-}
-
 /* ==========================================================================
    2. HERO MASTHEAD
    ========================================================================== */
@@ -370,21 +349,6 @@ body {
   animation: scroll-bob 2.4s ease-in-out infinite;
 }
 
-@keyframes lily-sway {
-  0%,
-  100% {
-    transform: rotate(-1.5deg);
-  }
-  50% {
-    transform: rotate(1.5deg);
-  }
-}
-
-.lily-sway {
-  transform-origin: 85% 90%;
-  animation: lily-sway 6s ease-in-out infinite;
-}
-
 /* ==========================================================================
    5. SERVICES ROW (STATIC TEXT)
    ========================================================================== */
@@ -410,14 +374,6 @@ body {
 /* ==========================================================================
    7. GALLERY TABS & TILES
    ========================================================================== */
-.gallery-tabs-scroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.gallery-tabs-scroll::-webkit-scrollbar {
-  display: none;
-}
-
 .gallery-tile-img {
   transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -456,24 +412,6 @@ body {
   transform: translateY(0);
 }
 
-.reveal-clip-wrap {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 1100ms var(--ease);
-}
-
-.reveal-clip-wrap.is-visible {
-  clip-path: inset(0 0 0 0);
-}
-
-.reveal-clip-inner {
-  transform: scale(1.15);
-  transition: transform 1100ms var(--ease);
-}
-
-.reveal-clip-wrap.is-visible .reveal-clip-inner {
-  transform: scale(1);
-}
-
 .reveal-rule {
   transform: scaleX(0);
   transform-origin: left center;
@@ -497,12 +435,9 @@ body {
   }
   .reveal-line,
   .reveal-fade-up,
-  .reveal-clip-wrap,
-  .reveal-clip-inner,
   .reveal-rule {
     opacity: 1 !important;
     transform: none !important;
-    clip-path: inset(0 0 0 0) !important;
   }
 }
 
@@ -511,9 +446,6 @@ body {
   .reveal-fade-up {
     transform: translateY(calc(20 * var(--u)));
     transition-duration: 600ms;
-  }
-  .lily-sway {
-    animation: none;
   }
 }
 

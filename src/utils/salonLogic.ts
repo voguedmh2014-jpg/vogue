@@ -1,4 +1,4 @@
-export function wrapIndex(index: number, length: number): number {
+function wrapIndex(index: number, length: number): number {
   if (length <= 0) return 0;
   return ((index % length) + length) % length;
 }
@@ -18,7 +18,7 @@ export function formatStatValue(value: number, decimals: number): string {
   return String(Math.round(value));
 }
 
-export function clamp01(value: number): number {
+function clamp01(value: number): number {
   if (value <= 0) return 0;
   if (value >= 1) return 1;
   return value;

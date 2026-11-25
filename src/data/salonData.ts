@@ -191,8 +191,4 @@ export const LOCATIONS: SalonLocation[] = [
   },
 ];
 
-export const ADDRESS_LINES = LOCATIONS[0].lines;
-
-export const MAPS_URL = LOCATIONS[0].mapsUrl;
-
 export const INSTAGRAM_URL = 'https://www.instagram.com/voguedmh/';

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export interface ScrollFrameState {
+interface ScrollFrameState {
   scrollY: number;
   viewportHeight: number;
   isMobile: boolean;

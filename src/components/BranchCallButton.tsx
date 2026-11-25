@@ -2,8 +2,8 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { Phone } from 'lucide-react';
 import { BRANCH_CALL_OPTIONS } from '../data/salonData';
 
-export type BranchButtonVariant = 'header' | 'hero' | 'drawer' | 'footer-outline';
-export type ExpandDirection = 'up' | 'down';
+type BranchButtonVariant = 'header' | 'hero' | 'drawer' | 'footer-outline';
+type ExpandDirection = 'up' | 'down';
 
 interface BranchCallButtonProps {
   label?: string;
