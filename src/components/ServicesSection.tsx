@@ -77,10 +77,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
           <figure data-reveal="" className="services-interior-figure m-0 reveal-fade-up">
             <div className="services-interior-frame">
               <img
-                src="/assets/services-interior.png"
+                src="/assets/services-interior.avif"
                 alt="Inside Vogue-DMH Unisex Salon in Kadri, Mangaluru featuring styling chairs, mirrors, and wash stations"
                 width={1672}
                 height={941}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover block"
               />
             </div>

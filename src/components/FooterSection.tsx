@@ -142,11 +142,12 @@ export const FooterSection: React.FC = () => {
         style={{ zIndex: 0 }}
       >
         <img
-          src="/assets/footer-ribbon.png"
+          src="/assets/footer-ribbon.avif"
           alt=""
           width={2172}
           height={224}
-          decoding="sync"
+          loading="lazy"
+          decoding="async"
           className="footer-ribbon-img block"
         />
       </div>

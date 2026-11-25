@@ -227,7 +227,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
           <div className="m-hero__visual">
             <div ref={ribbonRef} aria-hidden="true" className="m-hero__ribbon-wrap">
               <img
-                src="/img/ribbon-mobile.png"
+                src="/img/ribbon-mobile.avif"
                 alt=""
                 width={1800}
                 height={920}
@@ -238,7 +238,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
             </div>
             <div className="m-hero__model-wrap">
               <img
-                src="/img/model-mobile.png"
+                src="/img/model-mobile.avif"
                 alt="Woman with long wavy copper hair flowing left, eyes closed, gold hoop earring, and burgundy satin camisole"
                 width={1448}
                 height={1086}

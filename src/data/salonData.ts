@@ -7,6 +7,8 @@ export interface GalleryItem {
   id: string;
   caption: string;
   image: string;
+  width: number;
+  height: number;
   alt: string;
   objectPosition: string;
 }
@@ -108,28 +110,36 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'mens-styling',
     caption: "MEN'S STYLING",
-    image: '/assets/gallery-mens-styling.png',
+    image: '/assets/gallery-mens-styling.avif',
+    width: 1083,
+    height: 1452,
     alt: 'Man in profile facing right with curly top, skin fade, and groomed beard',
     objectPosition: '50% 42%',
   },
   {
     id: 'haircut',
     caption: 'HAIRCUT',
-    image: '/assets/gallery-haircut.png',
+    image: '/assets/gallery-haircut.avif',
+    width: 291,
+    height: 326,
     alt: 'Woman with shoulder-length chestnut waves and fresh layered haircut',
     objectPosition: '50% 44%',
   },
   {
     id: 'hair-colour',
     caption: 'HAIR COLOUR',
-    image: '/assets/gallery-hair-colour.png',
+    image: '/assets/gallery-hair-colour.avif',
+    width: 964,
+    height: 1631,
     alt: 'Back view of long glossy chestnut waves with copper highlights',
     objectPosition: '50% 64%',
   },
   {
     id: 'nail-extensions',
     caption: 'NAIL EXTENSIONS',
-    image: '/assets/gallery-nail-extensions.png',
+    image: '/assets/gallery-nail-extensions.avif',
+    width: 1086,
+    height: 1448,
     alt: 'Hands showcasing glossy pink nail extensions with silver glitter tips',
     objectPosition: '50% 88%',
   },

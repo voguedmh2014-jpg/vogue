@@ -93,6 +93,8 @@ export const GallerySection: React.FC = () => {
                     alt={item.alt}
                     width={312}
                     height={260}
+                    loading="lazy"
+                    decoding="async"
                     className="gallery-tile-img w-full h-full object-cover block"
                     style={{ objectPosition: item.objectPosition }}
                   />
@@ -157,6 +159,8 @@ export const GallerySection: React.FC = () => {
               <img
                 src={activeLightboxItem.image}
                 alt={activeLightboxItem.alt}
+                width={activeLightboxItem.width}
+                height={activeLightboxItem.height}
                 className="w-full max-h-[72vh] object-contain block"
               />
               <p

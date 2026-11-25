@@ -204,10 +204,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
               className={`about__photo-clip${photoRevealed ? ' is-visible' : ''}`}
             >
               <img
-                src="/assets/about-portrait.png"
+                src="/assets/about-portrait.avif"
                 alt="Smiling male stylist standing behind a smiling woman with glossy wavy brown hair in a salon chair"
                 width={960}
                 height={1010}
+                loading="lazy"
+                decoding="async"
                 className="about__photo-img"
               />
             </div>
