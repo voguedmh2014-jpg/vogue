@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { PHONE_PRIMARY, SERVICE_CATEGORIES } from '../data/salonData';
+import { SERVICE_CATEGORIES } from '../data/salonData';
 import { subscribeScrollFrame } from '../hooks/useEditorialScroll';
 
 interface ServicesSectionProps {
@@ -95,12 +95,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
           </figure>
         </div>
 
-        {/* Bottom row: CALL TO BOOK */}
-        <div className="services-footer-row flex items-center justify-end">
-          <a href={PHONE_PRIMARY.href} className="micro-label services-call-link whitespace-nowrap">
-            CALL TO BOOK
-          </a>
-        </div>
       </div>
 
       {/* Bottom hairline at y 2280u */}
@@ -169,21 +163,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
           height: 1px;
           background-color: var(--rule);
         }
-        .services-footer-row {
-          margin-top: calc(36 * var(--u));
-          padding-right: 0;
-        }
-        .services-call-link {
-          color: var(--burgundy);
-          text-decoration: underline;
-          text-decoration-thickness: calc(2 * var(--u));
-          text-underline-offset: calc(6 * var(--u));
-          text-decoration-color: var(--burgundy);
-          display: inline-flex;
-          align-items: center;
-          min-height: 44px;
-        }
-
         @media (max-width: 1099.98px) and (min-width: 820px) {
           .services-wrap {
             padding-inline: var(--gutter);
@@ -237,10 +216,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
           }
           .services-interior-caption {
             margin-top: calc(10 * var(--u));
-          }
-          .services-footer-row {
-            margin-top: calc(24 * var(--u));
-            padding-right: 0;
           }
         }
       `}</style>
