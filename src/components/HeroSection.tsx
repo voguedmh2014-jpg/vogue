@@ -164,7 +164,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
     <section
       id="top"
       aria-label="Vogue-DMH Masthead"
-      className="relative overflow-hidden"
+      className="hero-masthead relative overflow-hidden"
     >
       <div className="artboard-wrap hero-stage relative">
         {/* Layer (b): Top-left burgundy silk ribbon (above paper, below portrait and text) */}
@@ -264,7 +264,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           />
         </div>
 
-        {/* Layer (d): Bottom right SCROLL + bobbing burgundy arrow */}
+      </div>
+
+      {/* Layer (d): Bottom right SCROLL + bobbing burgundy arrow, anchored to the hero viewport */}
+      <div className="artboard-wrap hero-scroll-anchor">
         <div ref={scrollPromptRef} className="hero-scroll-prompt flex flex-col items-center">
           <span className="micro-label text-[#111111]">SCROLL</span>
           <svg
@@ -285,6 +288,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
       </div>
 
       <style>{`
+        @media (min-width: 820px) {
+          .hero-masthead {
+            min-height: 100svh;
+            max-height: 100svh;
+            height: 100svh;
+            overflow: hidden;
+            margin-top: calc(-1 * var(--header-h));
+          }
+          .hero-masthead .hero-stage {
+            margin-top: var(--header-h);
+          }
+        }
         .hero-stage {
           height: calc(668 * var(--u));
           overflow: hidden;
@@ -299,13 +314,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
         .hero-vogue-row {
           position: absolute;
           left: calc(74 * var(--u));
-          top: calc(39 * var(--u));
-          width: calc(1322 * var(--u));
+          top: calc(30 * var(--u));
+          width: calc(1276 * var(--u));
           z-index: 2;
         }
         .hero-vogue-svg {
-          width: calc(1256 * var(--u));
-          height: calc(320 * var(--u));
+          width: calc(1210 * var(--u));
+          height: calc(308 * var(--u));
         }
         .hero-vogue-dot {
           width: calc(52 * var(--u));
@@ -324,21 +339,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           height: calc(454 * var(--u));
           z-index: 3;
         }
+        .hero-scroll-anchor {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 24px;
+          z-index: 6;
+          pointer-events: none;
+        }
         .hero-scroll-prompt {
           position: absolute;
           right: calc(72 * var(--u));
-          bottom: calc(34 * var(--u));
-          gap: calc(10 * var(--u));
+          bottom: 0;
+          gap: 8px;
           display: flex;
           flex-direction: column;
           align-items: center;
-          z-index: 4;
+          z-index: 6;
         }
         .hero-scroll-arrow {
           width: calc(14 * var(--u));
           height: calc(46 * var(--u));
         }
-
+        @media (max-width: 819.98px) {
+          .hero-scroll-anchor {
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+          }
+        }
+        @media (min-width: 820px) and (max-height: 700px) {
+          .hero-vogue-row {
+            width: calc(1150 * var(--u));
+          }
+          .hero-vogue-svg {
+            width: calc(1084 * var(--u));
+            height: calc(276 * var(--u));
+          }
+        }
         @media (max-width: 819.98px) {
           .hero-stage {
             height: calc(174 * var(--u));
