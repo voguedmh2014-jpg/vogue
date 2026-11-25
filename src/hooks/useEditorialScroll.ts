@@ -104,18 +104,37 @@ export function useIntersectionReveals(skipAnimation: boolean) {
 
     const mapTargetToReveal = new Map<Element, HTMLElement[]>();
     const registered = new Set<HTMLElement>();
+
+    // An image can be `complete` before its pixels are decoded. Warm the decode
+    // as soon as a section registers, and start the fade only once decoding is
+    // done, so the animation never plays on an empty frame.
+    const decodeImage = (img: HTMLImageElement): Promise<void> => {
+      if (typeof img.decode === 'function') {
+        return img.decode().catch(() => undefined);
+      }
+      if (img.complete) return Promise.resolve();
+      return new Promise((resolve) => {
+        img.addEventListener('load', () => resolve(), { once: true });
+        img.addEventListener('error', () => resolve(), { once: true });
+      });
+    };
+
+    const revealWhenReady = async (el: HTMLElement) => {
+      const images = Array.from(el.querySelectorAll('img'));
+      if (images.length) await Promise.all(images.map(decodeImage));
+      const delay = el.dataset.revealDelay;
+      if (delay) {
+        el.style.transitionDelay = `${delay}ms`;
+      }
+      el.classList.add('is-visible');
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const list = mapTargetToReveal.get(entry.target) ?? [];
-            for (const el of list) {
-              const delay = el.dataset.revealDelay;
-              if (delay) {
-                el.style.transitionDelay = `${delay}ms`;
-              }
-              el.classList.add('is-visible');
-            }
+            for (const el of list) revealWhenReady(el);
             observer.unobserve(entry.target);
           }
         }

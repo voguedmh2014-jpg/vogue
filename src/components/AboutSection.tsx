@@ -65,7 +65,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setPhotoRevealed(true);
+          const img = el.querySelector('img');
+          if (img && typeof img.decode === 'function') {
+            void img
+              .decode()
+              .catch(() => undefined)
+              .then(() => setPhotoRevealed(true));
+          } else if (img && !img.complete) {
+            const reveal = () => setPhotoRevealed(true);
+            img.addEventListener('load', reveal, { once: true });
+            img.addEventListener('error', reveal, { once: true });
+          } else {
+            setPhotoRevealed(true);
+          }
           observer.disconnect();
         }
       },

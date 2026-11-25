@@ -1,3 +1,7 @@
 @import 'tailwindcss';
 @import './styles/fonts.css';
 @import './styles/tokens.css';
+
+#nl-badge-frame {
+  display: none !important;
+}

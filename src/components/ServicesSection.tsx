@@ -74,7 +74,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
           </div>
 
           {/* Right: Editorial salon interior showcase (static, non-clickable) */}
-          <figure data-reveal="" className="services-interior-figure m-0 reveal-fade-up">
+          <figure data-reveal="" className="services-interior-figure m-0">
             <div className="services-interior-frame">
               <img
                 src="/assets/services-interior.avif"
@@ -94,7 +94,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
             </figcaption>
           </figure>
         </div>
-
       </div>
 
       {/* Bottom hairline at y 2280u */}
@@ -153,6 +152,26 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
           overflow: hidden;
           border: 1px solid rgba(93, 6, 22, 0.18);
           background-color: var(--paper);
+          clip-path: inset(0 100% 0 0);
+          transition: clip-path 1100ms var(--ease);
+        }
+        .services-interior-figure.is-visible .services-interior-frame {
+          clip-path: inset(0 0 0 0);
+        }
+        .services-interior-figure img {
+          transform: scale(1.15);
+          transition: transform 1100ms var(--ease);
+        }
+        .services-interior-figure.is-visible img {
+          transform: scale(1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .services-interior-frame,
+          .services-interior-figure img {
+            transition-duration: 0.01ms !important;
+            clip-path: inset(0 0 0 0) !important;
+            transform: none !important;
+          }
         }
         .services-interior-caption {
           margin-top: calc(14 * var(--u));
