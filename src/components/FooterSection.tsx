@@ -1,4 +1,5 @@
 import React from 'react';
+import { BRANCHES, HOURS_LINES, INSTAGRAM } from '../config/site';
 import {
   INSTAGRAM_URL,
   LOCATIONS,
@@ -66,7 +67,7 @@ export const FooterSection: React.FC = () => {
             <div className="footer-phones-list">
               <div className="footer-phone-group">
                 <p className="micro-label footer-branch-label" style={{ color: 'var(--muted)' }}>
-                  KADRI
+                  {BRANCHES[0].name}
                 </p>
                 <a
                   href={PHONE_PRIMARY.href}
@@ -78,7 +79,7 @@ export const FooterSection: React.FC = () => {
               </div>
               <div className="footer-phone-group">
                 <p className="micro-label footer-branch-label" style={{ color: 'var(--muted)' }}>
-                  MANNAGUDDA
+                  {BRANCHES[1].name}
                 </p>
                 <a
                   href={PHONE_SECONDARY.href}
@@ -108,9 +109,12 @@ export const FooterSection: React.FC = () => {
               HOURS
             </h3>
             <p className="footer-body-text" style={{ margin: 0 }}>
-              Every day,
-              <br />
-              9:30 am to 8:00 pm
+              {HOURS_LINES.map((line, i) => (
+                <React.Fragment key={line}>
+                  {line}
+                  {i < HOURS_LINES.length - 1 && <br />}
+                </React.Fragment>
+              ))}
             </p>
           </div>
 
@@ -129,7 +133,7 @@ export const FooterSection: React.FC = () => {
               className="footer-body-text no-underline hover:underline"
               style={{ color: 'var(--ink)', textUnderlineOffset: '4px' }}
             >
-              @voguedmh
+              {INSTAGRAM.handle}
             </a>
           </div>
         </div>

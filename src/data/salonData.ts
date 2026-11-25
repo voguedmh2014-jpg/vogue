@@ -1,3 +1,5 @@
+import { BRANCHES, INSTAGRAM } from '../config/site';
+
 export interface ServiceCategory {
   title: string;
   items: string[];
@@ -32,14 +34,14 @@ export const NAV_LINKS = [
 ] as const;
 
 export const PHONE_PRIMARY = {
-  display: '87621 37704',
-  href: 'tel:+918762137704',
-  whatsapp: 'https://wa.me/918762137704',
+  display: BRANCHES[0].phoneDisplay,
+  href: BRANCHES[0].phoneHref,
+  whatsapp: BRANCHES[0].whatsappUrl,
 };
 
 export const PHONE_SECONDARY = {
-  display: '91086 17612',
-  href: 'tel:+919108617612',
+  display: BRANCHES[1].phoneDisplay,
+  href: BRANCHES[1].phoneHref,
 };
 
 export interface BranchCallOption {
@@ -49,20 +51,12 @@ export interface BranchCallOption {
   href: string;
 }
 
-export const BRANCH_CALL_OPTIONS: BranchCallOption[] = [
-  {
-    id: 'kadri',
-    label: 'KADRI',
-    display: '+91 87621 37704',
-    href: PHONE_PRIMARY.href,
-  },
-  {
-    id: 'mannagudda',
-    label: 'MANNAGUDDA',
-    display: '+91 91086 17612',
-    href: PHONE_SECONDARY.href,
-  },
-];
+export const BRANCH_CALL_OPTIONS: BranchCallOption[] = BRANCHES.map((branch) => ({
+  id: branch.id,
+  label: branch.name,
+  display: branch.phoneIntl,
+  href: branch.phoneHref,
+}));
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
@@ -167,28 +161,11 @@ export interface SalonLocation {
   mapsUrl: string;
 }
 
-export const LOCATIONS: SalonLocation[] = [
-  {
-    id: 'kadri',
-    branch: 'KADRI',
-    lines: [
-      'VijayShree Arcade,',
-      'above Cochin Bakery,',
-      'opposite Padua College,',
-      'Kadri, Mangaluru\u00A0575004',
-    ],
-    mapsUrl: 'https://maps.app.goo.gl/GynjVv3JatYhEWun8',
-  },
-  {
-    id: 'mannagudda',
-    branch: 'MANNAGUDDA',
-    lines: [
-      'Mannagudda 3rd Cross Rd,',
-      'Ballalbagh, Lalbagh,',
-      'Mangaluru, Karnataka\u00A0575003',
-    ],
-    mapsUrl: 'https://maps.app.goo.gl/VmZWjcX1r2dMBiEJ9',
-  },
-];
+export const LOCATIONS: SalonLocation[] = BRANCHES.map((branch) => ({
+  id: branch.id,
+  branch: branch.name,
+  lines: branch.addressLines,
+  mapsUrl: branch.mapsUrl,
+}));
 
-export const INSTAGRAM_URL = 'https://www.instagram.com/voguedmh/';
+export const INSTAGRAM_URL = INSTAGRAM.url;
