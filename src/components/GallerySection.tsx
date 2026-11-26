@@ -87,8 +87,8 @@ export const GallerySection: React.FC = () => {
                   <img
                     src={item.image}
                     alt={item.alt}
-                    width={312}
-                    height={260}
+                    width={item.width}
+                    height={item.height}
                     loading="eager"
                     fetchPriority="low"
                     decoding="async"

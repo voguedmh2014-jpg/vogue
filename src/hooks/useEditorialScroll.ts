@@ -64,32 +64,22 @@ export function subscribeScrollFrame(cb: ScrollSubscriber): () => void {
 }
 
 export function useEditorialFlags() {
-  const [flags, setFlags] = useState(() => {
-    if (typeof window === 'undefined') {
-      return { reducedMotion: false, isMobile: false };
-    }
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.innerWidth < 820;
-    return { reducedMotion, isMobile };
+  const [reducedMotion, setReducedMotion] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
   useEffect(() => {
     const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      const reducedMotion = mqMotion.matches;
-      const isMobile = window.innerWidth < 820;
-      setFlags({ reducedMotion, isMobile });
-    };
+    const update = () => setReducedMotion(mqMotion.matches);
     update();
     mqMotion.addEventListener('change', update);
-    window.addEventListener('resize', update, { passive: true });
     return () => {
       mqMotion.removeEventListener('change', update);
-      window.removeEventListener('resize', update);
     };
   }, []);
 
-  return flags;
+  return { reducedMotion };
 }
 
 /**

@@ -1,40 +1,40 @@
-// One-time image conversion: PNG/JPG -> AVIF, same pixel dimensions and names.
+// One-time image conversion: original PNGs -> AVIF, same pixel dimensions and names.
 // Run with: node scripts/convert-images.mjs
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const root = process.cwd();
+const sourceDir = path.join(root, 'original-images');
 
 // 4:4:4 for alpha / sharp edges / text / textures; 4:2:0 for ordinary photos.
 const images = [
-  { file: 'public/assets/about-portrait.png', quality: 60, chromaSubsampling: '4:2:0' },
-  { file: 'public/assets/footer-ribbon.png', quality: 70, chromaSubsampling: '4:4:4' },
-  { file: 'public/assets/gallery-hair-colour.png', quality: 60, chromaSubsampling: '4:2:0' },
-  { file: 'public/assets/gallery-haircut.png', quality: 60, chromaSubsampling: '4:2:0' },
-  { file: 'public/assets/gallery-mens-styling.png', quality: 60, chromaSubsampling: '4:2:0' },
-  { file: 'public/assets/gallery-nail-extensions.png', quality: 60, chromaSubsampling: '4:2:0' },
-  { file: 'public/assets/hair-texture.png', quality: 70, chromaSubsampling: '4:4:4' },
-  { file: 'public/assets/hero-portrait.png', quality: 70, chromaSubsampling: '4:4:4' },
-  { file: 'public/assets/hero-ribbon.png', quality: 70, chromaSubsampling: '4:4:4' },
-  { file: 'public/assets/services-interior.png', quality: 60, chromaSubsampling: '4:2:0' },
-  { file: 'public/assets/vogue-black-logo.png', quality: 70, chromaSubsampling: '4:4:4' },
-  { file: 'public/img/model-mobile.png', quality: 70, chromaSubsampling: '4:4:4' },
-  { file: 'public/img/ribbon-mobile.png', quality: 70, chromaSubsampling: '4:4:4' },
+  { file: 'assets/about-portrait.png', quality: 60, chromaSubsampling: '4:2:0' },
+  { file: 'assets/footer-ribbon.png', quality: 70, chromaSubsampling: '4:4:4' },
+  { file: 'assets/gallery-hair-colour.png', quality: 60, chromaSubsampling: '4:2:0' },
+  { file: 'assets/gallery-haircut.png', quality: 60, chromaSubsampling: '4:2:0' },
+  { file: 'assets/gallery-mens-styling.png', quality: 60, chromaSubsampling: '4:2:0' },
+  { file: 'assets/gallery-nail-extensions.png', quality: 60, chromaSubsampling: '4:2:0' },
+  { file: 'assets/hair-texture.png', quality: 70, chromaSubsampling: '4:4:4' },
+  { file: 'assets/hero-portrait.png', quality: 70, chromaSubsampling: '4:4:4' },
+  { file: 'assets/hero-ribbon.png', quality: 70, chromaSubsampling: '4:4:4' },
+  { file: 'assets/services-interior.png', quality: 60, chromaSubsampling: '4:2:0' },
+  { file: 'img/model-mobile.png', quality: 70, chromaSubsampling: '4:4:4' },
+  { file: 'img/ribbon-mobile.png', quality: 70, chromaSubsampling: '4:4:4' },
 ];
 
 const rows = [];
 
 for (const { file, quality, chromaSubsampling } of images) {
-  const input = path.join(root, file);
-  const output = input.replace(/\.(png|jpe?g)$/i, '.avif');
+  const input = path.join(sourceDir, file);
+  const output = path.join(root, 'public', file.replace(/\.(png|jpe?g)$/i, '.avif'));
   const originalSize = (await fs.stat(input)).size;
 
   await sharp(input).avif({ quality, effort: 6, chromaSubsampling }).toFile(output);
 
   const avifSize = (await fs.stat(output)).size;
   rows.push({
-    file: file.replace(/^public\//, ''),
+    file,
     original: originalSize,
     avif: avifSize,
     saved: (1 - avifSize / originalSize) * 100,
@@ -42,7 +42,7 @@ for (const { file, quality, chromaSubsampling } of images) {
 }
 
 // Smaller hero model for narrow screens (same aspect ratio, width ~1200px).
-const heroInput = path.join(root, 'public/assets/hero-portrait.png');
+const heroInput = path.join(sourceDir, 'assets/hero-portrait.png');
 const heroSmall = path.join(root, 'public/assets/hero-portrait-1200.avif');
 await sharp(heroInput)
   .resize({ width: 1200 })

@@ -248,7 +248,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
                 src="/img/ribbon-mobile.avif"
                 alt=""
                 width={1800}
-                height={920}
+                height={1060}
                 fetchPriority="high"
                 decoding="sync"
                 className="m-hero__ribbon-img"
@@ -433,7 +433,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
           /* 3. Three-line italic headline */
           .m-hero__headline {
             margin: 0 0 clamp(10px, 1.8svh, 16px) 0;
-            font-family: "Playfair Display", Georgia, serif;
+            font-family: "Playfair Display", "Playfair Fallback", Georgia, serif;
             font-style: italic;
             font-weight: 500;
             font-size: clamp(44px, 16vw, 72px);
@@ -580,38 +580,6 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
             margin-bottom: clamp(16px, 2.2svh, 22px);
           }
 
-          .m-hero__cta-btn {
-            width: 100%;
-            height: 64px;
-            border-radius: 16px;
-            background-color: #7A0F2B;
-            color: #FFFFFF;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            text-decoration: none;
-            font-family: "DM Sans", sans-serif;
-            font-size: clamp(12px, 3.2vw, 13.5px);
-            font-weight: 600;
-            line-height: 1;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            white-space: nowrap;
-            transition: background-color 200ms ease, transform 200ms ease;
-          }
-
-          .m-hero__cta-btn:active {
-            background-color: #59091E;
-            transform: scale(0.99);
-          }
-
-          .m-hero__cta-arrow {
-            width: 20px;
-            height: 13px;
-            flex-shrink: 0;
-          }
-
           /* 7. Bottom 1px divider */
           .m-hero__divider {
             width: 100%;
@@ -668,7 +636,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
           }
 
           .m-hero__drawer-link {
-            font-family: "Playfair Display", Georgia, serif;
+            font-family: "Playfair Display", "Playfair Fallback", Georgia, serif;
             font-style: italic;
             font-size: 40px;
             line-height: 1.08;

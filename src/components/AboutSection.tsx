@@ -240,8 +240,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
               <img
                 src="/assets/about-portrait.avif"
                 alt="Smiling male stylist standing behind a smiling woman with glossy wavy brown hair in a salon chair"
-                width={960}
-                height={1010}
+                width={586}
+                height={607}
                 loading="eager"
                 fetchPriority="low"
                 decoding="async"

@@ -1,0 +1,44 @@
+# Netlify headers
+# ---------------------------------------------------------------------------
+# Security headers for every response.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# The HTML entry point must always be revalidated.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Content-hashed bundles emitted by Vite into /assets/ (JS and CSS only).
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# Unhashed media and icons: long-lived but revalidated in the background.
+/assets/*.avif
+  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
+
+/assets/*.png
+  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
+
+/img/*
+  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
+
+/*.svg
+  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
+
+/*.png
+  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
+
+/*.ico
+  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
+
+/site.webmanifest
+  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
