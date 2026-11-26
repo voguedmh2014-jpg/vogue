@@ -50,7 +50,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
     });
   }, [reducedMotion]);
 
-  // Photo reveal observer on unclipped outer wrapper
+  // Photo reveal observer on unclipped outer wrapper, with a time-based failsafe
   useEffect(() => {
     if (reducedMotion || typeof IntersectionObserver === 'undefined') {
       setPhotoRevealed(true);
@@ -63,18 +63,67 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
       return;
     }
 
+    let revealed = false;
+    let interval: number | null = null;
+    let revealAllTimer: number | null = null;
+    let hasScrolled = false;
+
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      setPhotoRevealed(true);
+      if (interval !== null) {
+        window.clearInterval(interval);
+        interval = null;
+      }
+      if (revealAllTimer !== null) {
+        window.clearTimeout(revealAllTimer);
+        revealAllTimer = null;
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          void whenImageReady(el.querySelector('img')).then(() => setPhotoRevealed(true));
+          void whenImageReady(el.querySelector('img')).then(reveal);
           observer.disconnect();
         }
       },
       { threshold: 0.1 },
     );
-
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const checkFailsafe = (aboveFoldOnly = false) => {
+      const vh = window.innerHeight;
+      // Strict at page top so the first frame is unchanged; +25% only after scrolling.
+      const limit = aboveFoldOnly || hasScrolled ? vh * 1.25 : vh;
+      const rect = el.getBoundingClientRect();
+      const inRange = aboveFoldOnly ? rect.top <= vh : rect.top <= limit && rect.bottom >= 0;
+      if (inRange) reveal();
+    };
+
+    const onScroll = () => {
+      hasScrolled = true;
+      checkFailsafe();
+    };
+    const onPassive = () => checkFailsafe();
+
+    interval = window.setInterval(checkFailsafe, 500);
+    revealAllTimer = window.setTimeout(() => checkFailsafe(true), 4000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onPassive, { passive: true });
+    document.addEventListener('visibilitychange', onPassive);
+    window.addEventListener('pageshow', onPassive);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onPassive);
+      document.removeEventListener('visibilitychange', onPassive);
+      window.removeEventListener('pageshow', onPassive);
+      if (interval !== null) window.clearInterval(interval);
+      if (revealAllTimer !== null) window.clearTimeout(revealAllTimer);
+    };
   }, [reducedMotion]);
 
   // Stat counters: final values in HTML; animate 0 -> target only after threshold 0.3 fires

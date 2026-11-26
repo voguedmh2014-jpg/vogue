@@ -98,7 +98,7 @@ export function useEditorialFlags() {
 export function useIntersectionReveals(skipAnimation: boolean) {
   useEffect(() => {
     const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    if (skipAnimation) {
+    if (skipAnimation || typeof IntersectionObserver === 'undefined') {
       targets.forEach((el) => el.classList.add('is-visible'));
       return;
     }
@@ -106,10 +106,12 @@ export function useIntersectionReveals(skipAnimation: boolean) {
     const mapTargetToReveal = new Map<Element, HTMLElement[]>();
     const registered = new Set<HTMLElement>();
 
-    // Start the fade only when contained images are decoded, with a timeout
-    // fallback so a slow or failed image cannot leave the section invisible.
-    const revealWhenReady = async (el: HTMLElement) => {
-      await whenContentsReady(el);
+    let interval: number | null = null;
+    let revealAllTimer: number | null = null;
+    let hasScrolled = false;
+
+    const revealNow = (el: HTMLElement) => {
+      if (el.classList.contains('is-visible')) return;
       const delay = el.dataset.revealDelay;
       if (delay) {
         el.style.transitionDelay = `${delay}ms`;
@@ -117,12 +119,49 @@ export function useIntersectionReveals(skipAnimation: boolean) {
       el.classList.add('is-visible');
     };
 
+    // Start the fade only when contained images are decoded, with a timeout
+    // fallback so a slow or failed image cannot leave the section invisible.
+    const revealWhenReady = async (el: HTMLElement) => {
+      await whenContentsReady(el);
+      revealNow(el);
+    };
+
+    const stopIntervalWhenDone = () => {
+      for (const el of registered) {
+        if (!el.classList.contains('is-visible')) return;
+      }
+      if (interval !== null) {
+        window.clearInterval(interval);
+        interval = null;
+      }
+    };
+
+    // Failsafe for webviews where IntersectionObserver callbacks never fire.
+    // Only registered targets are checked and no rAF is used.
+    const checkFailsafe = (aboveFoldOnly = false) => {
+      const vh = window.innerHeight;
+      // At page top stay strict so the initial frame matches the pre-failsafe
+      // layout; the extra 25% pre-roll only applies after the first scroll.
+      const limit = aboveFoldOnly || hasScrolled ? vh * 1.25 : vh;
+      for (const el of registered) {
+        if (el.classList.contains('is-visible')) continue;
+        const rect = el.getBoundingClientRect();
+        const inRange = aboveFoldOnly ? rect.top <= vh : rect.top <= limit && rect.bottom >= 0;
+        if (inRange) revealNow(el);
+      }
+      stopIntervalWhenDone();
+    };
+
+    const startInterval = () => {
+      if (interval === null) interval = window.setInterval(checkFailsafe, 500);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const list = mapTargetToReveal.get(entry.target) ?? [];
-            for (const el of list) revealWhenReady(el);
+            for (const el of list) void revealWhenReady(el);
             observer.unobserve(entry.target);
           }
         }
@@ -139,6 +178,7 @@ export function useIntersectionReveals(skipAnimation: boolean) {
       existing.push(el);
       mapTargetToReveal.set(observeTarget, existing);
       observer.observe(observeTarget);
+      startInterval();
     };
 
     targets.forEach(register);
@@ -155,9 +195,28 @@ export function useIntersectionReveals(skipAnimation: boolean) {
     });
     mutations.observe(document.body, { childList: true, subtree: true });
 
+    const onScroll = () => {
+      hasScrolled = true;
+      checkFailsafe();
+    };
+    const onPassive = () => checkFailsafe();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onPassive, { passive: true });
+    document.addEventListener('visibilitychange', onPassive);
+    window.addEventListener('pageshow', onPassive);
+    startInterval();
+    revealAllTimer = window.setTimeout(() => checkFailsafe(true), 4000);
+
     return () => {
       mutations.disconnect();
       observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onPassive);
+      document.removeEventListener('visibilitychange', onPassive);
+      window.removeEventListener('pageshow', onPassive);
+      if (interval !== null) window.clearInterval(interval);
+      if (revealAllTimer !== null) window.clearTimeout(revealAllTimer);
     };
   }, [skipAnimation]);
 }

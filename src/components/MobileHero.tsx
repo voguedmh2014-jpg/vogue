@@ -91,7 +91,17 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
       );
     }
 
+    // Some webviews never advance WAAPI; land anything still running on its
+    // final keyframe without touching timings or easings.
+    const finishTimer = window.setTimeout(() => {
+      for (const anim of animations) {
+        const state = anim.playState;
+        if (state !== 'finished' && state !== 'idle') anim.finish();
+      }
+    }, 3000);
+
     return () => {
+      window.clearTimeout(finishTimer);
       animations.forEach((anim) => anim.cancel());
     };
   }, [reducedMotion]);

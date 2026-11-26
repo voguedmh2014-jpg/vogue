@@ -56,24 +56,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
     if (reducedMotion) return;
 
     const ease = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
+    const animations: Animation[] = [];
 
     lettersRef.current.forEach((el, idx) => {
       if (!el) return;
-      el.animate([{ transform: 'translateY(330px)' }, { transform: 'translateY(0px)' }], {
-        duration: 900,
-        delay: idx * 90,
-        easing: ease,
-        fill: 'both',
-      });
+      animations.push(
+        el.animate([{ transform: 'translateY(330px)' }, { transform: 'translateY(0px)' }], {
+          duration: 900,
+          delay: idx * 90,
+          easing: ease,
+          fill: 'both',
+        }),
+      );
     });
 
     if (dotRef.current) {
-      dotRef.current.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], {
-        duration: 500,
-        delay: 480,
-        easing: 'cubic-bezier(0.3, 1.5, 0.5, 1)',
-        fill: 'both',
-      });
+      animations.push(
+        dotRef.current.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], {
+          duration: 500,
+          delay: 480,
+          easing: 'cubic-bezier(0.3, 1.5, 0.5, 1)',
+          fill: 'both',
+        }),
+      );
     }
 
     if (ribbonRef.current) {
@@ -83,6 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
         [{ transform: 'translate3d(-12%, 0, 0)' }, { transform: 'translate3d(0, 0, 0)' }],
         { duration: 1200, easing: ease, fill: 'both' },
       );
+      animations.push(rAnim);
       rAnim.onfinish = () => {
         rEl.style.opacity = '1';
         rAnim.cancel();
@@ -97,6 +103,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
         [{ transform: 'translate3d(0, 100%, 0)' }, { transform: 'translate3d(0, 0px, 0)' }],
         { duration: 1150, delay: 140, easing: ease, fill: 'both' },
       );
+      animations.push(anim);
       anim.onfinish = () => {
         pEl.style.willChange = 'auto';
         pEl.style.opacity = '1';
@@ -105,19 +112,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
     }
 
     if (scrollPromptRef.current) {
-      scrollPromptRef.current.animate(
-        [
-          { opacity: 0, transform: 'translateY(14px)' },
-          { opacity: 1, transform: 'translateY(0)' },
-        ],
-        {
-          duration: 750,
-          delay: 520,
-          easing: ease,
-          fill: 'both',
-        },
+      animations.push(
+        scrollPromptRef.current.animate(
+          [
+            { opacity: 0, transform: 'translateY(14px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          {
+            duration: 750,
+            delay: 520,
+            easing: ease,
+            fill: 'both',
+          },
+        ),
       );
     }
+
+    // Some webviews never advance WAAPI; land anything still running on its
+    // final keyframe without touching timings or easings.
+    const finishTimer = window.setTimeout(() => {
+      for (const anim of animations) {
+        const state = anim.playState;
+        if (state !== 'finished' && state !== 'idle') anim.finish();
+      }
+    }, 3000);
+
+    return () => window.clearTimeout(finishTimer);
   }, [reducedMotion]);
 
   // Shared scroll loop: portrait drifts 0.12x (<= 6% on mobile), ribbon parallax 0.05x desktop
