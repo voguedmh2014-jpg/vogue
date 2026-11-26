@@ -412,6 +412,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
             display: none;
           }
         }
+
+        /* === Hero composition: keep heading-to-model relationship on viewports taller than the reference ===
+           The 214/100 in the media query MUST equal --hero-ref-ratio * 100. */
+        @media (min-width: 820px) and (max-aspect-ratio: 214/100) {
+          .hero-masthead {
+            --hero-ref-ratio: 2.14;
+            --hero-cap-ratio: 1.5;
+            --hero-h: min(100svh, calc(100vw / var(--hero-cap-ratio)));
+            --hero-shift: max(0px, calc(var(--hero-h) - 100vw / var(--hero-ref-ratio)));
+            height: var(--hero-h);
+            min-height: var(--hero-h);
+            max-height: var(--hero-h);
+          }
+          .hero-stage,
+          .hairline-rule {
+            translate: 0 var(--hero-shift);
+          }
+        }
       `}</style>
     </section>
   );
