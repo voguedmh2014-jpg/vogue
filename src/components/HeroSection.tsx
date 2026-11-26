@@ -332,7 +332,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ reducedMotion }) => {
           .hero-portrait-box {
             /* Same horizontal centre (740u); scale only changes the rendered size. */
             bottom: 0;
-            left: calc(740 * var(--u) - 270 * var(--u) * var(--model-scale) - 8px);
+            left: calc(740 * var(--u) - 270 * var(--u) * var(--model-scale) - 11px);
             width: calc(540 * var(--u) * var(--model-scale));
             height: auto;
           }
