@@ -20,7 +20,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
 
   useEffect(() => {
     if (reducedMotion) return;
-    if (typeof window !== 'undefined' && window.innerWidth > 767) return;
+    if (typeof window !== 'undefined' && window.innerWidth >= 820) return;
 
     const ease = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
     const animations: Animation[] = [];
@@ -317,7 +317,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
           display: none;
         }
 
-        @media (max-width: 767px) {
+        @media (max-width: 819.98px) {
           .m-hero {
             display: block;
             background-color: #FCF4EF;

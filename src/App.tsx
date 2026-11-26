@@ -42,13 +42,13 @@ export default function App() {
       {/* Subtle warm paper grain overlay */}
       <div aria-hidden="true" className="paper-grain" />
 
-      {/* 1. HEADER (Desktop & Tablet >= 768px) */}
+      {/* 1. HEADER (Desktop & Tablet >= 820px) */}
       <div className="desktop-header-wrap">
         <Header />
       </div>
 
       <main id="main-content">
-        {/* 2. MOBILE HERO (<= 767px) */}
+        {/* 2. MOBILE HERO (<= 819.98px) */}
         <MobileHero reducedMotion={reducedMotion} />
 
         {/* 2. DESKTOP HERO MASTHEAD (untouched) */}

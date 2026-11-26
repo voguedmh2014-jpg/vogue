@@ -335,7 +335,7 @@ export const FooterSection: React.FC = () => {
           }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 819.98px) {
           .footer-mobile-call-slot {
             display: block;
             margin-top: calc(18 * var(--u));
