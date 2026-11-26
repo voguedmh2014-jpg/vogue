@@ -160,7 +160,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
           <header className="m-hero__header">
             <a href="#top" aria-label="Vogue-DMH Unisex Salon home" className="m-hero__logo-link">
               <img
-                src="/img/logo-vd.svg"
+                src="/assets/vd-logo.svg"
                 alt="VD Monogram"
                 width={1535}
                 height={1025}
@@ -288,7 +288,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
           >
             <div className="m-hero__drawer-top">
               <img
-                src="/img/logo-vd.svg"
+                src="/assets/vd-logo.svg"
                 alt="VD Monogram"
                 width={1535}
                 height={1025}
