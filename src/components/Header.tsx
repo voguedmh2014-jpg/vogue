@@ -85,9 +85,21 @@ export const Header: React.FC = () => {
     };
 
     window.addEventListener('keydown', handleKeyDown);
+
+    // Close the drawer if the viewport grows into the desktop layout, so the
+    // page cannot stay scroll-locked behind a hidden overlay.
+    const desktopMq = window.matchMedia('(min-width: 820px)');
+    const handleBreakpoint = () => {
+      if (!desktopMq.matches) return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    desktopMq.addEventListener('change', handleBreakpoint);
+
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
+      desktopMq.removeEventListener('change', handleBreakpoint);
     };
   }, [menuOpen]);
 

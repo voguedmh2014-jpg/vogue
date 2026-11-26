@@ -9,9 +9,11 @@ export const GallerySection: React.FC = () => {
   const lightboxCloseRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  // Lightbox keyboard & focus trap
+  const isLightboxOpen = lightboxIdx !== null;
+
+  // Lightbox keyboard & focus trap — focus only when it opens, not on index change
   useEffect(() => {
-    if (lightboxIdx === null) return;
+    if (!isLightboxOpen) return;
     document.body.style.overflow = 'hidden';
     lightboxCloseRef.current?.focus();
 
@@ -47,7 +49,7 @@ export const GallerySection: React.FC = () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKey);
     };
-  }, [lightboxIdx]);
+  }, [isLightboxOpen]);
 
   const activeLightboxItem = lightboxIdx !== null ? (GALLERY_ITEMS[lightboxIdx] ?? null) : null;
 

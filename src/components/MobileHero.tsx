@@ -134,9 +134,21 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ reducedMotion }) => {
     };
 
     window.addEventListener('keydown', handleKey);
+
+    // Close the drawer if the viewport grows into the desktop layout, so the
+    // page cannot stay scroll-locked behind a hidden overlay.
+    const desktopMq = window.matchMedia('(min-width: 820px)');
+    const handleBreakpoint = () => {
+      if (!desktopMq.matches) return;
+      setMenuOpen(false);
+      menuBtnRef.current?.focus();
+    };
+    desktopMq.addEventListener('change', handleBreakpoint);
+
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKey);
+      desktopMq.removeEventListener('change', handleBreakpoint);
     };
   }, [menuOpen]);
 

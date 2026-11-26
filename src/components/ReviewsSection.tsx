@@ -47,6 +47,16 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reducedMotion })
     return () => window.clearInterval(id);
   }, [goNext, paused, reducedMotion]);
 
+  // Clear any pending cross-fade when the section unmounts.
+  useEffect(() => {
+    return () => {
+      if (transitionTimer.current) {
+        window.clearTimeout(transitionTimer.current);
+        transitionTimer.current = null;
+      }
+    };
+  }, []);
+
   const current = REVIEWS[index];
 
   return (
@@ -56,7 +66,9 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reducedMotion })
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
+      }}
       onTouchStart={(e) => {
         setPaused(true);
         touchStartX.current = e.changedTouches[0]?.clientX ?? null;
