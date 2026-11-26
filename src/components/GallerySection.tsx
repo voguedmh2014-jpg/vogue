@@ -87,7 +87,8 @@ export const GallerySection: React.FC = () => {
                     alt={item.alt}
                     width={312}
                     height={260}
-                    loading="lazy"
+                    loading="eager"
+                    fetchPriority="low"
                     decoding="async"
                     className="gallery-tile-img w-full h-full object-cover block"
                     style={{ objectPosition: item.objectPosition }}

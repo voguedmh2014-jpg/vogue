@@ -141,7 +141,8 @@ export const FooterSection: React.FC = () => {
           alt=""
           width={2172}
           height={224}
-          loading="lazy"
+          loading="eager"
+          fetchPriority="low"
           decoding="async"
           className="footer-ribbon-img block"
         />

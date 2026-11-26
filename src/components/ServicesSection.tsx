@@ -81,7 +81,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ reducedMotion 
                 alt="Inside Vogue-DMH Unisex Salon in Kadri, Mangaluru featuring styling chairs, mirrors, and wash stations"
                 width={1672}
                 height={941}
-                loading="lazy"
+                loading="eager"
+                fetchPriority="low"
                 decoding="async"
                 className="w-full h-full object-cover block"
               />

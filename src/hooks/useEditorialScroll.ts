@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { whenContentsReady } from '../utils/imageReady';
 
 interface ScrollFrameState {
   scrollY: number;
@@ -105,23 +106,10 @@ export function useIntersectionReveals(skipAnimation: boolean) {
     const mapTargetToReveal = new Map<Element, HTMLElement[]>();
     const registered = new Set<HTMLElement>();
 
-    // An image can be `complete` before its pixels are decoded. Warm the decode
-    // as soon as a section registers, and start the fade only once decoding is
-    // done, so the animation never plays on an empty frame.
-    const decodeImage = (img: HTMLImageElement): Promise<void> => {
-      if (typeof img.decode === 'function') {
-        return img.decode().catch(() => undefined);
-      }
-      if (img.complete) return Promise.resolve();
-      return new Promise((resolve) => {
-        img.addEventListener('load', () => resolve(), { once: true });
-        img.addEventListener('error', () => resolve(), { once: true });
-      });
-    };
-
+    // Start the fade only when contained images are decoded, with a timeout
+    // fallback so a slow or failed image cannot leave the section invisible.
     const revealWhenReady = async (el: HTMLElement) => {
-      const images = Array.from(el.querySelectorAll('img'));
-      if (images.length) await Promise.all(images.map(decodeImage));
+      await whenContentsReady(el);
       const delay = el.dataset.revealDelay;
       if (delay) {
         el.style.transitionDelay = `${delay}ms`;

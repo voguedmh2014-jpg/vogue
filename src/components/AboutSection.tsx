@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ABOUT_PARAGRAPHS, ABOUT_STATS } from '../data/salonData';
 import { subscribeScrollFrame } from '../hooks/useEditorialScroll';
 import { computeWordAlpha, computeWordFillProgress, formatStatValue } from '../utils/salonLogic';
+import { whenImageReady } from '../utils/imageReady';
 
 interface AboutSectionProps {
   reducedMotion: boolean;
@@ -65,19 +66,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          const img = el.querySelector('img');
-          if (img && typeof img.decode === 'function') {
-            void img
-              .decode()
-              .catch(() => undefined)
-              .then(() => setPhotoRevealed(true));
-          } else if (img && !img.complete) {
-            const reveal = () => setPhotoRevealed(true);
-            img.addEventListener('load', reveal, { once: true });
-            img.addEventListener('error', reveal, { once: true });
-          } else {
-            setPhotoRevealed(true);
-          }
+          void whenImageReady(el.querySelector('img')).then(() => setPhotoRevealed(true));
           observer.disconnect();
         }
       },
@@ -204,7 +193,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ reducedMotion }) => 
                 alt="Smiling male stylist standing behind a smiling woman with glossy wavy brown hair in a salon chair"
                 width={960}
                 height={1010}
-                loading="lazy"
+                loading="eager"
+                fetchPriority="low"
                 decoding="async"
                 className="about__photo-img"
               />

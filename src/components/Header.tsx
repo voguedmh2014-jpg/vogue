@@ -98,7 +98,7 @@ export const Header: React.FC = () => {
           {/* Left: VD Monogram */}
           <a href="#top" aria-label="Vogue-DMH Unisex Salon home" className="header-logo-link">
             <img
-              src="/assets/vogue-black-logo.avif"
+              src="/assets/vogue-black-logo.png"
               alt="VD Monogram"
               width={1535}
               height={1025}
@@ -182,7 +182,7 @@ export const Header: React.FC = () => {
         >
           <div className="flex items-center justify-between h-[44px]">
             <img
-              src="/assets/vogue-black-logo.avif"
+              src="/assets/vogue-black-logo.png"
               alt="VD Monogram"
               width={1535}
               height={1025}
