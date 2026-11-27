@@ -261,6 +261,20 @@ body {
   padding-bottom: calc(6 * var(--u));
 }
 
+/* Center the nav on the viewport, not in the space between logo and CTA. */
+@media (min-width: 820px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .header-logo-link {
+    justify-self: start;
+  }
+  .header-desktop-cta-slot {
+    justify-self: end;
+  }
+}
+
 .header-mobile-trigger {
   display: none;
 }
