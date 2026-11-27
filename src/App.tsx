@@ -1,10 +1,12 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { CustomCursor } from './components/CustomCursor';
 import { FloatingMobileActions } from './components/FloatingMobileActions';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { MobileHero } from './components/MobileHero';
 import { useEditorialFlags, useIntersectionReveals } from './hooks/useEditorialScroll';
+
+const MOBILE_MQ = '(max-width: 819.98px)';
 
 const TaglineAndBand = lazy(() =>
   import('./components/TaglineAndBand').then((m) => ({ default: m.TaglineAndBand })),
@@ -31,6 +33,21 @@ const skeleton = (name: string) => (
 
 export default function App() {
   const { reducedMotion } = useEditorialFlags();
+  // Read synchronously in the first render so the correct hero is painted
+  // immediately (no blank frame), then follow resize and rotation.
+  const [isMobileView, setIsMobileView] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia(MOBILE_MQ).matches;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_MQ);
+    const sync = () => setIsMobileView(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   useIntersectionReveals(reducedMotion);
 
   return (
@@ -43,18 +60,21 @@ export default function App() {
       <div aria-hidden="true" className="paper-grain" />
 
       {/* 1. HEADER (Desktop & Tablet >= 820px) */}
-      <div className="desktop-header-wrap">
-        <Header />
-      </div>
+      {!isMobileView && (
+        <div className="desktop-header-wrap">
+          <Header />
+        </div>
+      )}
 
       <main id="main-content">
-        {/* 2. MOBILE HERO (<= 819.98px) */}
-        <MobileHero reducedMotion={reducedMotion} />
-
-        {/* 2. DESKTOP HERO MASTHEAD (untouched) */}
-        <div className="desktop-hero">
-          <HeroSection reducedMotion={reducedMotion} />
-        </div>
+        {/* 2. MOBILE HERO (<= 819.98px) or DESKTOP MASTHEAD */}
+        {isMobileView ? (
+          <MobileHero reducedMotion={reducedMotion} />
+        ) : (
+          <div className="desktop-hero">
+            <HeroSection reducedMotion={reducedMotion} />
+          </div>
+        )}
 
         {/* 3. TAGLINE & 4. BURGUNDY BAND */}
         <Suspense fallback={skeleton('tagline')}>
