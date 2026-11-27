@@ -129,7 +129,8 @@ export const BranchCallButton: React.FC<BranchCallButtonProps> = ({
         }
 
         .branch-call-trigger--header {
-          width: calc(268 * var(--u));
+          width: auto;
+          padding-inline: calc(33 * var(--u));
           height: calc(54 * var(--u));
           background-color: var(--burgundy);
           color: var(--cream-on-burgundy);
